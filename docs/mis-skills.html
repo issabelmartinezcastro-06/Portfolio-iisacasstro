@@ -1,0 +1,300 @@
+<title>Mis skills y herramientas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: estética scrapbook del portfolio iisacasstro (crema, banda cielo, títulos-pegatina, píldoras giradas). Un solo tema claro, como el portfolio. */
+:root{
+  color-scheme:light;
+  --bg:oklch(0.975 0.025 90); --card:#ffffff; --ink:oklch(0.2 0.03 290); --ink-80:oklch(0.2 0.03 290 / .8); --ink-70:oklch(0.2 0.03 290 / .72); --ink-20:oklch(0.2 0.03 290 / .2);
+  --pink:oklch(0.78 0.16 0); --yellow:oklch(0.9 0.17 95); --violet:oklch(0.7 0.17 295); --mint:oklch(0.86 0.13 165);
+  --orange:oklch(0.9 0.08 62); --sky:oklch(0.83 0.11 230); --royal:oklch(0.5 0.2 265); --bar:#fff0a6; --code:oklch(0.95 0.03 90);
+  --f-display:"Bagel Fat One","Bricolage Grotesque",system-ui,sans-serif;
+  --f-body:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"Geist Mono",Consolas,ui-monospace,monospace;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.pad{padding-left:max(24px, env(safe-area-inset-left, 0px));padding-right:max(24px, env(safe-area-inset-right, 0px))}
+.inner{max-width:1000px;margin:0 auto}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.05}
+p{margin:0}
+.eyebrow{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--royal)}
+
+/* barra superior */
+.bar{background:var(--bar);padding-block:8px;font-weight:800;font-size:.85rem}
+.bar .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:oklch(0.83 0.11 230 / .7);padding-block:56px 72px}
+.hero .inner{position:relative;display:grid;gap:22px}
+.pill{display:inline-block;justify-self:start;transform:rotate(-2deg);background:var(--pink);color:var(--ink);border-radius:999px;padding:6px 18px;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em}
+h1{font-family:var(--f-display);font-weight:400;color:#fff;font-size:clamp(3rem,9vw,5.6rem);line-height:.98;-webkit-text-stroke:3px var(--royal);paint-order:stroke fill}
+.lead{max-width:34rem;font-size:1.15rem;font-weight:500;color:var(--ink-80)}
+.deco{position:absolute;z-index:-1;pointer-events:none}
+.deco.star{right:6%;top:30px;width:clamp(64px,12vw,120px);animation:spin 16s linear infinite}
+.deco.sp1{left:46%;bottom:28px;width:34px;animation:pulse 2.4s ease-in-out infinite}
+.deco.sp2{right:28%;bottom:70px;width:26px;animation:pulse 2.4s ease-in-out infinite .8s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.45;transform:scale(.85)}}
+.search{display:flex;max-width:34rem}
+.search input{flex:1;min-width:0;font:inherit;font-weight:500;padding:12px 20px;border-radius:999px;border:2px solid var(--ink-80);background:#fff;color:var(--ink)}
+.search input:focus-visible{outline:3px solid var(--royal);outline-offset:2px}
+
+main{display:grid;gap:72px;padding-block:64px 80px}
+section{display:grid;gap:26px}
+.sec-head{display:grid;gap:8px}
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(2.2rem,5vw,3.2rem);color:var(--ink)}
+h2 .hl{color:var(--pink)}
+h3{font-family:var(--f-body);font-weight:800;font-size:1.3rem}
+
+/* flujo */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.flow .step{font-family:var(--f-mono);font-size:.85rem;font-weight:500;border:2px solid var(--ink-80);border-radius:999px;padding:5px 13px;background:#fff;transform:rotate(-1deg)}
+.flow .step:nth-of-type(even){transform:rotate(1deg)}
+.flow .arrow{font-weight:800;color:var(--royal)}
+.when{color:var(--ink-70);font-weight:500}
+
+/* skills */
+.skills{display:grid;gap:30px}
+.skill{position:relative;background:var(--card);border:2px solid var(--ink-80);border-radius:18px;padding:26px 26px 22px;display:grid;gap:12px;min-width:0;box-shadow:5px 5px 0 var(--ink-20)}
+.skill::before{content:"";position:absolute;top:-11px;left:36px;width:84px;height:22px;background:var(--tape,var(--yellow));opacity:.85;transform:rotate(-4deg);border-radius:2px}
+.skill:nth-child(even)::before{left:auto;right:40px;transform:rotate(5deg)}
+.skill-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center}
+.skill h3{font-family:var(--f-display);font-weight:400;font-size:clamp(1.5rem,3.5vw,1.9rem);overflow-wrap:anywhere}
+.tag{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--ink);background:var(--tape,var(--yellow));padding:4px 12px;border-radius:999px;transform:rotate(2deg)}
+.skill p{max-width:70ch;color:var(--ink-80)}
+.skill p.when{color:var(--ink-70);font-size:.95rem}
+.t-estilo{--tape:var(--yellow)} .t-construir{--tape:var(--pink)} .t-revisar{--tape:var(--mint)} .t-seo{--tape:var(--sky)} .t-publicar{--tape:var(--violet)}
+.cmds{display:grid;gap:8px;margin-top:4px}
+.cmd{display:flex;gap:8px;align-items:center;min-width:0}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font-family:var(--f-mono);font-size:.86rem;background:var(--code);border:2px dashed var(--ink-20);padding:8px 14px;border-radius:12px}
+button.copy{font:inherit;font-size:.85rem;font-weight:800;border:2px solid var(--ink-80);background:var(--yellow);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap;transition:transform .2s}
+button.copy:hover{transform:rotate(-3deg)}
+button.copy:focus-visible{outline:3px solid var(--royal);outline-offset:2px}
+
+/* webs */
+.groups{display:grid;gap:40px}
+.group{display:grid;gap:4px}
+.group h3{display:inline-flex;align-items:center;gap:10px}
+.group h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--dot,var(--pink));border:2px solid var(--ink-80)}
+.g1{--dot:var(--pink)} .g2{--dot:var(--orange)} .g3{--dot:var(--mint)} .g4{--dot:var(--sky)} .g5{--dot:var(--violet)}
+.tools{display:grid;border-top:2px dashed var(--ink-20)}
+a.tool{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;text-decoration:none;color:var(--ink);padding:16px 0;border-bottom:2px dashed var(--ink-20)}
+a.tool strong{font-weight:800;font-size:1.08rem;transition:transform .3s;display:inline-block}
+a.tool .url{font-family:var(--f-mono);font-size:.78rem;color:var(--royal);overflow-wrap:anywhere;grid-column:1;grid-row:2}
+a.tool span.d{color:var(--ink-80);grid-column:2;grid-row:1 / span 2}
+a.tool .go{font-weight:800;color:var(--royal);grid-column:3;grid-row:1;transition:transform .3s}
+a.tool:hover strong{transform:translateX(8px)}
+a.tool:hover .go{transform:translate(4px,-4px)}
+a.tool:focus-visible{outline:3px solid var(--royal);outline-offset:4px;border-radius:6px}
+@media (max-width:640px){
+  a.tool{grid-template-columns:minmax(0,1fr) auto}
+  a.tool .url{grid-column:1;grid-row:2}
+  a.tool span.d{grid-column:1 / -1;grid-row:3}
+  a.tool .go{grid-column:2;grid-row:1}
+}
+
+/* built-in */
+.builtin{display:flex;flex-wrap:wrap;gap:12px}
+.builtin div{display:grid;gap:2px;background:#fff;border:2px solid var(--ink-80);border-radius:16px;padding:12px 16px;flex:1 1 240px;transform:rotate(-.6deg)}
+.builtin div:nth-child(even){transform:rotate(.6deg)}
+.builtin code{font-family:var(--f-mono);font-size:.9rem;font-weight:500;color:var(--royal)}
+.builtin span{color:var(--ink-70);font-size:.92rem}
+.empty{color:var(--ink-70);font-weight:600}
+footer{background:var(--ink);color:oklch(0.975 0.025 90);padding-block:28px;font-size:.9rem}
+footer strong{font-family:var(--f-display);font-weight:400;color:var(--pink);font-size:1.3rem;margin-right:10px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
+<div class="bar pad"><div class="inner"><span>iisacasstro · skills</span><a href="https://portfolioiisacasstro.vercel.app" target="_blank" rel="noopener">Ver portfolio ↗</a></div></div>
+<header class="hero pad">
+  <svg class="deco star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 36 L96 38 L68 59 L78 94 L50 74 L22 94 L32 59 L4 38 L39 36 Z" fill="var(--pink)" stroke="var(--pink)" stroke-width="7" stroke-linejoin="round"/></svg>
+  <svg class="deco sp1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 Q22 18 38 20 Q22 22 20 38 Q18 22 2 20 Q18 18 20 2Z" fill="var(--yellow)"/></svg>
+  <svg class="deco sp2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 Q22 18 38 20 Q22 22 20 38 Q18 22 2 20 Q18 18 20 2Z" fill="var(--pink)"/></svg>
+  <div class="inner">
+    <p class="pill">Claude Code · chuleta</p>
+    <h1>Mis skills y herramientas</h1>
+    <p class="lead">Las skills que tengo instaladas, qué hace cada una y cómo llamarla, y las webs que uso como apoyo para diseñar, publicar y revisar mis proyectos.</p>
+    <div class="search"><input id="filtro" type="search" placeholder="Buscar: SEO, fotos, seguridad, LinkedIn…" aria-label="Buscar skills y webs"></div>
+  </div>
+</header>
+<main class="pad"><div class="inner" style="display:grid;gap:72px">
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">El orden habitual en una web nueva</p>
+      <h2>Flujo de <span class="hl">trabajo</span></h2>
+    </div>
+    <div class="flow">
+      <span class="step">/awesome-design-md</span><span class="arrow">→</span>
+      <span class="step">/design-taste-frontend</span><span class="arrow">→</span>
+      <span class="step">/web-design-guidelines</span><span class="arrow">→</span>
+      <span class="step">/seo-google</span><span class="arrow">→</span>
+      <span class="step">/publicar-proyecto</span>
+    </div>
+    <p class="when">Elegir estilo, construir, revisar, posicionar en Google y enseñarlo en LinkedIn o Upwork.</p>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">
+      <p class="eyebrow">6 skills · en C:\Users\isabe\.claude\skills</p>
+      <h2>Mis <span class="hl">skills</span></h2>
+    </div>
+    <div class="skills">
+
+      <article class="skill t-estilo" data-k="estilo diseño marca design.md apple stripe linear vercel notion">
+        <div class="skill-top"><h3>awesome-design-md</h3><span class="tag">Estilo</span></div>
+        <p>Biblioteca de 134 sistemas de diseño (colores, tipografías, espaciados y componentes) sacados de webs conocidas como Apple, Stripe, Linear, Vercel o Notion. Sirve para que una web se parezca a una marca o para arrancar con un estilo ya decidido.</p>
+        <p class="when">Úsala cuando quieras algo "al estilo de…" o tengas que elegir un estilo desde cero.</p>
+        <div class="cmds">
+          <div class="cmd"><code>/awesome-design-md stripe</code><button class="copy" type="button">Copiar</button></div>
+        </div>
+      </article>
+
+      <article class="skill t-construir" data-k="construir landing web rediseñar pulir genérico ia frontend react next">
+        <div class="skill-top"><h3>design-taste-frontend</h3><span class="tag">Construir</span></div>
+        <p>Construye o rediseña webs y landings con nivel profesional: textos claros, un solo sistema visual, fotos reales, animaciones con medida y una revisión final en el navegador. Funciona en HTML suelto o dentro de React, Next.js, Astro o Tailwind.</p>
+        <p class="when">Úsala al crear, rediseñar o pulir una web, o cuando algo se vea genérico o "hecho por IA".</p>
+        <div class="cmds">
+          <div class="cmd"><code>/design-taste-frontend crea la landing de una cafetería</code><button class="copy" type="button">Copiar</button></div>
+        </div>
+      </article>
+
+      <article class="skill t-construir" data-k="hallmark diseño nuevo rediseño auditoría">
+        <div class="skill-top"><h3>hallmark</h3><span class="tag">Construir</span></div>
+        <p>Otra skill de diseño para páginas nuevas que parezcan diseñadas a mano. Da a cada proyecto una dirección visual propia para que no todas las webs salgan iguales. También rediseña o audita una página existente si se lo pides por su nombre.</p>
+        <p class="when">Úsala para algo nuevo, o con <em>redesign</em> / <em>audit</em> sobre un archivo concreto.</p>
+        <div class="cmds">
+          <div class="cmd"><code>/hallmark web para un estudio de arquitectura</code><button class="copy" type="button">Copiar</button></div>
+          <div class="cmd"><code>/hallmark redesign src/app/page.tsx</code><button class="copy" type="button">Copiar</button></div>
+          <div class="cmd"><code>/hallmark audit index.html</code><button class="copy" type="button">Copiar</button></div>
+        </div>
+      </article>
+
+      <article class="skill t-revisar" data-k="revisar accesibilidad ux buenas prácticas auditoría vercel">
+        <div class="skill-top"><h3>web-design-guidelines</h3><span class="tag">Revisar</span></div>
+        <p>Revisa el código de la interfaz contra las Web Interface Guidelines de Vercel: accesibilidad, formularios, foco del teclado, animaciones, rendimiento y textos. Devuelve una lista de fallos con el archivo y la línea.</p>
+        <p class="when">Úsala al terminar una web, antes de publicarla.</p>
+        <div class="cmds">
+          <div class="cmd"><code>/web-design-guidelines src/**/*.tsx</code><button class="copy" type="button">Copiar</button></div>
+        </div>
+      </article>
+
+      <article class="skill t-seo" data-k="seo google posicionamiento indexación sitemap robots canonical search console datos estructurados core web vitals">
+        <div class="skill-top"><h3>seo-google</h3><span class="tag">SEO</span></div>
+        <p>SEO según la documentación oficial de Google Search Central, en modo aprendizaje: explica en español qué se hace, qué significa cada término y cómo comprobarlo. Cubre indexación, robots.txt, sitemap, canonical, títulos, datos estructurados, Core Web Vitals y Search Console.</p>
+        <p class="when">Se activa sola al hablar de SEO o al crear o publicar una web pública.</p>
+        <div class="cmds">
+          <div class="cmd"><code>/seo-google revisa el SEO de mi web antes de publicarla</code><button class="copy" type="button">Copiar</button></div>
+        </div>
+      </article>
+
+      <article class="skill t-publicar" data-k="publicar linkedin upwork carrusel portfolio post">
+        <div class="skill-top"><h3>publicar-proyecto</h3><span class="tag">Publicar</span></div>
+        <p>Convierte uno de mis proyectos (STL, Artedecó, Portfolio Oswaldo…) en una publicación de LinkedIn con imágenes y texto, o en un proyecto del portfolio de Upwork, optimizado para SEO. Prepara las imágenes y lo sube con Claude in Chrome, pidiendo permiso antes de publicar.</p>
+        <p class="when">Úsala para postear un proyecto, preparar un carrusel o añadirlo a Upwork.</p>
+        <div class="cmds">
+          <div class="cmd"><code>/publicar-proyecto Artedecó en LinkedIn</code><button class="copy" type="button">Copiar</button></div>
+          <div class="cmd"><code>/publicar-proyecto STL en Upwork</code><button class="copy" type="button">Copiar</button></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="webs">
+    <div class="sec-head">
+      <p class="eyebrow">Apoyo externo</p>
+      <h2>Webs de <span class="hl">apoyo</span></h2>
+    </div>
+    <div class="groups">
+
+      <div class="group g1">
+        <h3>Diseño e inspiración</h3>
+        <div class="tools">
+          <a class="tool" href="https://21st.dev/" target="_blank" rel="noopener" data-k="componentes react tailwind ui"><strong>21st.dev</strong><span class="url">21st.dev</span><span class="d">Componentes de interfaz para React y Tailwind, listos para copiar o pasar a Claude como prompt.</span><span class="go" aria-hidden="true">↗</span></a>
+          <a class="tool" href="https://www.awwwards.com/inspiration/" target="_blank" rel="noopener" data-k="inspiración premios webs"><strong>Awwwards</strong><span class="url">awwwards.com</span><span class="d">Webs premiadas para buscar referencias de diseño, animación y maquetación.</span><span class="go" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="group g2">
+        <h3>Fotos libres</h3>
+        <div class="tools">
+          <a class="tool" href="https://unsplash.com/es" target="_blank" rel="noopener" data-k="fotos imágenes gratis"><strong>Unsplash</strong><span class="url">unsplash.com</span><span class="d">Fotos de alta calidad de uso gratuito para webs y maquetas.</span><span class="go" aria-hidden="true">↗</span></a>
+          <a class="tool" href="https://www.pexels.com/es-es/" target="_blank" rel="noopener" data-k="fotos vídeos imágenes gratis"><strong>Pexels</strong><span class="url">pexels.com</span><span class="d">Fotos y vídeos gratuitos cuando hace falta una imagen real de apoyo.</span><span class="go" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="group g3">
+        <h3>Publicar y formularios</h3>
+        <div class="tools">
+          <a class="tool" href="https://vercel.com/dashboard" target="_blank" rel="noopener" data-k="hosting despliegue deploy dominio"><strong>Vercel</strong><span class="url">vercel.com</span><span class="d">Donde se publican mis webs: despliegues, dominios y analíticas.</span><span class="go" aria-hidden="true">↗</span></a>
+          <a class="tool" href="https://web3forms.com/" target="_blank" rel="noopener" data-k="formulario contacto correo"><strong>Web3Forms</strong><span class="url">web3forms.com</span><span class="d">Hace que el formulario de contacto envíe correos sin montar un servidor.</span><span class="go" aria-hidden="true">↗</span></a>
+          <a class="tool" href="https://github.com/" target="_blank" rel="noopener" data-k="repositorio código git"><strong>GitHub</strong><span class="url">github.com</span><span class="d">Repositorios del portfolio y de los proyectos nuevos.</span><span class="go" aria-hidden="true">↗</span></a>
+          <a class="tool" href="https://gitlab.com/" target="_blank" rel="noopener" data-k="repositorio código git stl"><strong>GitLab</strong><span class="url">gitlab.com</span><span class="d">Repositorio de STL, el único proyecto que va en GitLab.</span><span class="go" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="group g4">
+        <h3>SEO y rendimiento</h3>
+        <div class="tools">
+          <a class="tool" href="https://search.google.com/search-console" target="_blank" rel="noopener" data-k="seo google indexación sitemap"><strong>Google Search Console</strong><span class="url">search.google.com/search-console</span><span class="d">Ver si Google indexa la web, enviar el sitemap y revisar búsquedas y errores.</span><span class="go" aria-hidden="true">↗</span></a>
+          <a class="tool" href="https://search.google.com/test/rich-results" target="_blank" rel="noopener" data-k="seo datos estructurados schema"><strong>Prueba de resultados enriquecidos</strong><span class="url">search.google.com/test/rich-results</span><span class="d">Comprueba si los datos estructurados de una página valen para Google.</span><span class="go" aria-hidden="true">↗</span></a>
+          <a class="tool" href="https://validator.schema.org/" target="_blank" rel="noopener" data-k="seo datos estructurados schema json-ld"><strong>Schema Markup Validator</strong><span class="url">validator.schema.org</span><span class="d">Valida el JSON-LD de schema.org y muestra errores y avisos.</span><span class="go" aria-hidden="true">↗</span></a>
+          <a class="tool" href="https://pagespeed.web.dev/" target="_blank" rel="noopener" data-k="velocidad rendimiento core web vitals lighthouse"><strong>PageSpeed Insights</strong><span class="url">pagespeed.web.dev</span><span class="d">Mide la velocidad y los Core Web Vitals en móvil y escritorio.</span><span class="go" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="group g5">
+        <h3>Seguridad</h3>
+        <div class="tools">
+          <a class="tool" href="https://securityheaders.com/?q=www.oswaldoleon.com&amp;followRedirects=on" target="_blank" rel="noopener" data-k="seguridad cabeceras headers csp hsts"><strong>Security Headers</strong><span class="url">securityheaders.com</span><span class="d">Analiza las cabeceras de seguridad de una web (CSP, HSTS…) y le da una nota de la A a la F. El enlace abre el análisis de oswaldoleon.com.</span><span class="go" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="builtin">
+    <div class="sec-head">
+      <p class="eyebrow">Vienen con Claude Code</p>
+      <h2>Otras <span class="hl">útiles</span></h2>
+    </div>
+    <div class="builtin">
+      <div data-k="crear skill nueva"><code>/skill-creator</code><span>Crear o mejorar una skill propia.</span></div>
+      <div data-k="revisar código bugs"><code>/code-review</code><span>Buscar fallos en los cambios de código.</span></div>
+      <div data-k="simplificar limpiar código"><code>/simplify</code><span>Limpiar y simplificar el código cambiado.</span></div>
+      <div data-k="seguridad revisión"><code>/security-review</code><span>Revisar la seguridad de los cambios pendientes.</span></div>
+      <div data-k="ejecutar app probar"><code>/run</code><span>Arrancar la app y ver un cambio funcionando.</span></div>
+      <div data-k="claude.md iniciar proyecto"><code>/init</code><span>Crear el CLAUDE.md de un proyecto.</span></div>
+    </div>
+  </section>
+
+  <p class="empty" id="vacio" hidden>No hay nada que coincida con esa búsqueda.</p>
+</div></main>
+<footer class="pad"><div class="inner"><strong>iisacasstro</strong>Las skills propias están en C:\Users\isabe\.claude\skills y enlazadas en Proyectos\Skills claude. Actualizado el 4 de diciembre de 2026.</div></footer>
+
+<script>
+document.querySelectorAll('button.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var code = btn.parentElement.querySelector('code');
+    var text = code.textContent;
+    function done(){ btn.textContent = 'Copiado'; setTimeout(function(){ btn.textContent = 'Copiar'; }, 1400); }
+    function fallback(){ var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Pulsa Ctrl+C'; }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch(e){ fallback(); }
+  });
+});
+var input = document.getElementById('filtro');
+function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+input.addEventListener('input', function(){
+  var q = norm(input.value.trim()); var any = false;
+  document.querySelectorAll('.skill, a.tool, .builtin div').forEach(function(el){
+    var hit = !q || norm(el.textContent + ' ' + (el.dataset.k||'')).indexOf(q) !== -1;
+    el.hidden = !hit; if (hit) any = true;
+  });
+  document.querySelectorAll('.group').forEach(function(g){ g.hidden = !g.querySelector('a.tool:not([hidden])'); });
+  document.querySelectorAll('section').forEach(function(s){
+    if (s.querySelector('.skill, a.tool, .builtin div')) s.hidden = !s.querySelector('.skill:not([hidden]), a.tool:not([hidden]), .builtin div:not([hidden])');
+  });
+  document.getElementById('vacio').hidden = any;
+});
+</script>
