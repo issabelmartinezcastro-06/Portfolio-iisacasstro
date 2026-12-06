@@ -1,0 +1,20 @@
+<!-- Cuenta atrás semanal. Cambia el horario con los data-*:
+     data-tz      zona horaria de la clase (nombre IANA: America/Santiago, Europe/Madrid…)
+     data-weekday día de la semana: 0 domingo, 1 lunes … 6 sábado
+     data-hour / data-minute   la hora en esa zona
+     Para un evento único, quita esos tres y usa data-at="2027-03-06T19:00:00-03:00" -->
+<section class="cd" data-countdown data-tz="America/Santiago" data-weekday="6" data-hour="19" data-minute="0" aria-label="Cuenta atrás para la próxima clase">
+  <h2>Próxima clase</h2>
+
+  <div class="cd__units" role="timer">
+    <div class="cd__unit"><div class="cd__num" data-unit="d">--</div><p>Días</p></div>
+    <div class="cd__unit"><div class="cd__num" data-unit="h">--</div><p>Horas</p></div>
+    <div class="cd__unit"><div class="cd__num" data-unit="m">--</div><p>Minutos</p></div>
+    <div class="cd__unit"><div class="cd__num" data-unit="s">--</div><p>Segundos</p></div>
+  </div>
+
+  <!-- La fecha en la zona horaria de quien visita: la escribe el JS -->
+  <p class="cd__date" data-fecha></p>
+</section>
+
+<script src="cuenta-atras.js" defer></script> <!-- el JS de abajo, guardado en cuenta-atras.js -->

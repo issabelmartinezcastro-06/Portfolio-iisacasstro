@@ -1,0 +1,24 @@
+Añade a mi web una cabecera (hero) partida por un cordón que se balancea, con efecto de «negativo». HTML, CSS y JavaScript puros, sin librerías.
+
+Idea: de un punto por encima de la cabecera cuelga un cordón con un objeto de mi marca al final (por ejemplo una carta de colores). La línea del cordón es un corte limpio entre dos versiones de la misma cabecera: a la izquierda la normal y a la derecha la misma en negativo (colores invertidos). Al balancearse, el cordón va revelando una u otra.
+
+Estructura:
+- Un contenedor .pendulo con overflow hidden. Dentro, la cabecera normal (en el flujo; es la que marca la altura) y, encima, una copia exacta en negativo recortada con clip-path por el lado derecho del cordón. La copia la genera el JS clonando la cabecera normal: con aria-hidden, sin ids y con los enlaces fuera del tabulador.
+- Una sombra suave junto al corte, el cordón (línea con una sombra y un brillo fino, en un SVG superpuesto) y el objeto colgante (un botón con un SVG dentro).
+
+Física y comportamiento:
+1. Péndulo doble: el cordón y el objeto van con retraso, se pasan y se asientan. Integra con paso fijo (1/240 s) y rozamiento. El ángulo del cordón se limita a ±1,25 rad.
+2. Si nadie lo toca, se bombea solo hasta barrer el título entero (el título lleva data-pendulo-titulo). Si la persona interactúa, el balanceo automático espera unos 3 s.
+3. Se puede agarrar y arrastrar el objeto (Pointer Events con setPointerCapture) y lanzarlo: al soltar sale con la velocidad del gesto. Un toque sin arrastrar le da un empujón. Al pasar el ratón por el cordón, lo arrastra un poco.
+4. Al entrar, el cordón baja y rebota como un muelle hasta su largo.
+5. Teclado: el objeto es un <button> real con aria-label; las flechas izquierda y derecha lo balancean; Intro y Espacio le dan un empujón.
+6. Un botón en la esquina pausa y reanuda el balanceo automático (pauta WCAG: un movimiento de más de 5 s debe poder pararse), con aria-pressed y su etiqueta cambiando entre «Pausar» y «Reanudar».
+7. Con prefers-reduced-motion: sin balanceo; el cordón queda quieto en el borde derecho, se ve la cabecera normal y el botón de pausa se oculta.
+8. La animación solo corre mientras la cabecera está en pantalla (comprobando su posición en cada fotograma) y las medidas se recalculan con ResizeObserver.
+
+Calidad:
+- Usa los colores y tipografías de mi web mediante variables CSS (--pen-bg, --pen-ink, --pen-neg-bg, --pen-neg-ink, --pen-cord, --pen-c1 … --pen-c5, --font-display); no pongas colores fijos en el JS.
+- El texto de la cabecera es texto real y se lee igual en las dos caras.
+- La cabecera conserva su altura natural en móvil; el objeto se escala con el ancho.
+
+El objeto colgante, los textos y los colores salen de mi marca real: no inventes nada. Abajo tienes el HTML, el CSS y el JS de una versión que ya funciona, con una carta de colores de ejemplo, para que la adaptes en vez de empezar de cero.

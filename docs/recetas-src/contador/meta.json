@@ -1,0 +1,12 @@
+{
+  "id": "contador",
+  "cls": "t-revisar",
+  "k": "receta prompt contador cuenta atrás countdown clase evento fecha hora zona horaria semanal",
+  "title": "Cuenta atrás a la próxima clase o evento",
+  "tag": "Prompt + código",
+  "desc": "Una tarjeta con días, horas, minutos y segundos hasta la próxima clase, que se repite cada semana a la misma hora. Calcula el siguiente momento en la zona horaria de la clase y enseña la fecha en la zona de quien visita la página, sin librerías de fechas y con los cambios de hora de verano bien. También sirve para un evento único. HTML, CSS y JS puros.",
+  "when": "Pega el prompt en Claude Code dentro de tu proyecto y añade el código de abajo como referencia.",
+  "demoTitle": "cuenta-atras.html",
+  "demoCss": ".cd{margin:0 !important;border-radius:0 !important}",
+  "frameH": 360
+}

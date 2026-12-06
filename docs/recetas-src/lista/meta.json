@@ -1,0 +1,12 @@
+{
+  "id": "lista",
+  "cls": "t-seo",
+  "k": "receta prompt lista proyectos hover vista previa peek portfolio numerada ventana navegador haz luz borde",
+  "title": "Lista de proyectos con vista previa al pasar el ratón",
+  "tag": "Prompt + código",
+  "desc": "Una lista numerada de proyectos a la izquierda y, a la derecha, una vista previa dentro de una ventana de navegador que cambia al pasar el ratón por una fila, enfocarla con el teclado o tocarla. La fila activa se marca con una barra de acento y, al pasar por la vista previa, un haz de luz le da una vuelta al borde. HTML, CSS y JS puros.",
+  "when": "Pega el prompt en Claude Code dentro de tu proyecto y añade el código de abajo como referencia.",
+  "demoTitle": "lista-proyectos.html",
+  "demoCss": "",
+  "frameH": 560
+}

@@ -1,0 +1,21 @@
+Añade a la portada de mi web un fondo vivo dibujado en canvas: un mar con tres capas de olas donde un pez nada y salta, y cinco niveles de mar, de la calma a la tormenta. HTML, CSS y JavaScript puros, sin librerías.
+
+Aspecto:
+- Una sección a pantalla completa (mínimo 640 px de alto) con el texto de la portada (título y una frase) arriba a la izquierda y el canvas detrás, ocupando toda la sección.
+- El cielo es un degradado vertical que se oscurece con el nivel (variable CSS --storm de 0 a 1).
+- Tres capas de olas, de fondo a primer plano, con tres senos sumados cada una (amplitud y velocidad distintas por capa y por nivel). La del medio lleva una línea fina de espuma del color de acento. Los colores de cada capa pasan de verdes en calma a casi negros en tormenta (interpolados con el nivel).
+- El pez está entre la capa de atrás y la del medio, en el color de acento, dibujado a mano con curvas (cuerpo, cola que se mueve, aleta que bate más rápido en el aire, ojo). Debajo, en la franja inferior, una pista («Pulsa ↑, Espacio o haz clic: el pez salta»), el nombre del nivel y cinco botones redondos numerados del 1 al 5.
+
+Comportamiento:
+1. Nada solo: sigue la ola (se coloca en su cresta e inclina con su pendiente). Si nadie hace nada en 3 s, salta solo con un impulso algo menor.
+2. Salta con ↑, Espacio o un clic/toque en el mar (no en botones ni enlaces). En el aire cae con gravedad (1500 px/s²), gira según su velocidad y, al tocar el agua, levanta salpicaduras (partículas del color de acento). ↓ lo hace caer más rápido. El teclado solo actúa mientras el mar está en pantalla, y Espacio no se roba si el foco está en un botón, enlace o campo.
+3. Los botones 1–5 cambian el nivel del mar (aria-pressed); el cambio no es brusco: la amplitud, la velocidad, los colores y el cielo se acercan al nivel nuevo suavemente. Con nivel alto aparece lluvia (hasta 110 gotas) y de vez en cuando un rayo (un destello que se desvanece).
+4. El canvas se redimensiona con ResizeObserver y respeta devicePixelRatio (máx. 2). Solo se dibuja mientras la sección está en pantalla (comprobando su posición en cada fotograma, sin IntersectionObserver) y la pestaña visible.
+5. Con prefers-reduced-motion: una sola imagen fija, sin saltos ni lluvia; los botones cambian el nivel y redibujan esa imagen.
+
+Calidad:
+- El canvas es decorativo (aria-hidden); el nombre del nivel va en aria-live="polite" y cada botón con su aria-label («Nivel 1, mar en calma»). Los botones miden 38 px como mínimo y tienen foco visible.
+- En móvil, el nombre del nivel y la pista se ocultan y los botones se centran.
+- Usa los colores y tipografías de mi web mediante variables CSS (--bg, --ink, --accent, --accent-ink, --font-display, --font-mono). Los colores del mar (calma y tormenta) están en una tabla al principio del JS, fácil de cambiar.
+
+El título, los textos y los nombres de nivel salen de mi proyecto real: no inventes nada. Abajo tienes el HTML, el CSS y el JS de una versión que ya funciona, con textos de ejemplo, para que la adaptes en vez de empezar de cero.

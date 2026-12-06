@@ -1,0 +1,26 @@
+<!-- Portada con mar vivo. El canvas va detrás; el texto y la franja inferior van encima. -->
+<section class="sea" data-sea aria-labelledby="sea-h">
+  <canvas aria-hidden="true"></canvas>
+
+  <div class="sea__txt">
+    <h1 id="sea-h">Mi juego</h1>
+    <p class="sea__lead">Un pez entre el agua y el aire, en cinco niveles que van del mar en calma a la tormenta.</p>
+  </div>
+
+  <!-- Franja inferior: la pista, el nombre del nivel y los cinco botones (data-lv = 0 a 4) -->
+  <div class="sea__ui">
+    <p class="sea__hint" aria-hidden="true">Pulsa <kbd>↑</kbd>, <kbd>Espacio</kbd> o haz clic: el pez salta</p>
+    <div class="sea__lv" role="group" aria-label="Estado del mar (adorno: cambia el fondo)">
+      <span class="sea__lvl" data-lvl aria-live="polite">mar en calma</span>
+      <span class="sea__dots">
+        <button type="button" data-lv="0" aria-pressed="true" aria-label="Nivel 1, mar en calma">1</button>
+        <button type="button" data-lv="1" aria-pressed="false" aria-label="Nivel 2">2</button>
+        <button type="button" data-lv="2" aria-pressed="false" aria-label="Nivel 3">3</button>
+        <button type="button" data-lv="3" aria-pressed="false" aria-label="Nivel 4">4</button>
+        <button type="button" data-lv="4" aria-pressed="false" aria-label="Nivel 5, tormenta">5</button>
+      </span>
+    </div>
+  </div>
+</section>
+
+<script src="mar.js" defer></script> <!-- el JS de abajo, guardado en mar.js -->

@@ -1,0 +1,35 @@
+<!-- La imagen final de la terminal. El JS repite la vuelta tecleando el comando y soltando las líneas [data-term-out] en orden.
+     Los textos son los tuyos: cambia el comando, las tareas, el resumen y el estado. -->
+<div class="term" data-term role="img" aria-label="Terminal desplegando las tres partes del proyecto: API, web y app">
+  <div class="term__head">
+    <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term__title">usuario/proyecto</span>
+    <span class="term__meta">zsh</span>
+    <span class="term__spacer"></span>
+    <span class="term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
+  </div>
+
+  <div class="term__screen" data-term-screen>
+    <div class="term__track" data-term-track>
+      <!-- El comando que "ya se ejecutó" -->
+      <div class="term__ln term__cmd"><span class="term__cwd">~/<span class="term__up">usuario/</span>proyecto</span><span class="term__sig">$</span><span class="term__typed" data-term-cmd>deploy --todo</span></div>
+
+      <!-- El medidor: la barra avanza con --p (0 a 1) y el primer número del contador sigue a las tareas -->
+      <div class="term__ln" data-term-out data-term-meter><span class="term__bar" style="--p:1"><i></i></span><span class="term__count" data-term-count>3 de 3 partes</span></div>
+
+      <!-- Una línea por tarea (data-term-step): llega con spinner y se asienta con su tick -->
+      <div class="term__ln" data-term-out data-term-step><svg class="term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="term__path">api: Node.js y PostgreSQL</span></div>
+      <div class="term__ln" data-term-out data-term-step><svg class="term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="term__path">web: Next.js</span></div>
+      <div class="term__ln" data-term-out data-term-step><svg class="term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="term__path">app: Flutter, Android</span></div>
+
+      <div class="term__ln" data-term-out aria-hidden="true"></div>
+      <div class="term__ln" data-term-out><span class="term__key">Web</span><span class="term__val">mi-proyecto.com</span></div>
+      <div class="term__ln term__done" data-term-out data-term-done><span class="term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>En producción</b></div>
+
+      <!-- El prompt nuevo, donde el JS teclea el comando de cada vuelta -->
+      <div class="term__ln term__cmd" data-term-next><span class="term__cwd">~/<span class="term__up">usuario/</span>proyecto</span><span class="term__sig">$</span><span class="term__typed"></span><i class="term__caret" aria-hidden="true"></i></div>
+    </div>
+  </div>
+</div>
+
+<script src="terminal.js" defer></script> <!-- el JS de abajo, guardado en terminal.js -->

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ejemplo: Perfil escrito como código en una ventana de editor</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{display:flow-root;background:var(--bg,#fff);color:var(--ink,#111);font-family:system-ui,sans-serif}
+/* ── Variables: cámbialas por las de tu web ── */
+:root {
+  --ink: #f2f6ef;         /* texto fuerte (nombre del archivo) */
+  --muted: #8a9a8a;       /* texto secundario */
+  --line: rgba(255,255,255,.12);  /* líneas finas */
+  --accent: #c6f19d;      /* acento: cadenas, cursor y resaltado */
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* colores de sintaxis */
+  --c-k: #c792ea; --c-v: #82aaff; --c-o: #7f8f7a; --c-b: #f78c6c; --c-text: #d6e3cf;
+}
+
+.code { margin: 0; overflow: hidden; border-radius: 16px; background: #0b170c; box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgba(0,0,0,.8); }
+.code__bar { display: flex; align-items: center; gap: 16px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line); font: 400 12px/1 var(--font-mono); color: var(--muted); }
+.code__dots { display: flex; gap: 6px; } .code__dots i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 22%, transparent); }
+.code__file { color: var(--ink); } .code__lang { margin-left: auto; }
+
+/* El código: cada línea es un bloque con su número (counter) a la izquierda */
+.code__body { white-space: normal; margin: 0; padding: 20px 0; overflow-x: auto; font: 400 clamp(12px, 1.05vw, 15px)/1.75 var(--font-mono); color: var(--c-text); counter-reset: ln; tab-size: 2; }
+.code__body code { display: block; font: inherit; }
+.code .l { display: block; position: relative; padding: 0 20px 0 56px; white-space: pre; counter-increment: ln; transition: background-color .2s; }
+.code .l::before { content: counter(ln); position: absolute; left: 0; width: 36px; text-align: right; color: color-mix(in oklab, var(--ink) 32%, transparent); transition: color .2s; }
+.code .l:hover { background: color-mix(in oklab, var(--accent) 9%, transparent); }
+.code .l:hover::before { color: var(--accent); }
+.code .k { color: var(--c-k); } .code .v { color: var(--c-v); } .code .o { color: var(--c-o); } .code .b { color: var(--c-b); }
+.code .s { color: var(--accent); transition: text-shadow .2s; }
+.code .l:hover .s { text-shadow: 0 0 14px color-mix(in oklab, var(--accent) 60%, transparent); }
+
+/* Cursor de bloque */
+.caret { display: inline-block; width: 8px; height: 1.1em; margin-left: 4px; vertical-align: text-bottom; background: var(--accent); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+/* Entrada: solo si el JS ha marcado la figura (.code--anim); sin JS el código se ve entero */
+.code--anim:not(.is-in) .l { opacity: 0; transform: translateX(-10px); }
+.code--anim .l { transition: opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1), background-color .2s;
+  transition-delay: calc(var(--i, 0) * 120ms), calc(var(--i, 0) * 120ms), 0s; }
+.code--anim:not(.is-in) .caret { display: none; }
+@media (prefers-reduced-motion: reduce) { .code--anim:not(.is-in) .l { opacity: 1; transform: none; } .caret { animation: none; } }
+
+body{background:#0f1f10;padding:32px 24px}
+</style></head><body>
+<!-- El código es TEXTO real. Cada línea es un <span class="l">; los números salen de CSS.
+     Clases de color: k = palabra clave, v = variable, o = signo, s = cadena (acento), b = valor (true, números). -->
+<figure class="code" data-code aria-label="Perfil escrito como un objeto de TypeScript">
+  <div class="code__bar" aria-hidden="true"><span class="code__dots"><i></i><i></i><i></i></span><span class="code__file">tunombre.ts</span><span class="code__lang">TypeScript</span></div>
+  <pre class="code__body"><code><span class="l"><span class="k">const</span> <span class="v">tunombre</span> <span class="o">=</span> {</span>
+<span class="l">  rol<span class="o">:</span> <span class="s">"Desarrolladora full stack"</span>,</span>
+<span class="l">  base<span class="o">:</span> [<span class="s">"JavaScript"</span>, <span class="s">"Node.js"</span>],</span>
+<span class="l">  sectores<span class="o">:</span> [<span class="s">"comercio"</span>, <span class="s">"educación"</span>,</span>
+<span class="l">    <span class="s">"servicios"</span>],</span>
+<span class="l">  hoy<span class="o">:</span> { web<span class="o">:</span> [<span class="s">"React"</span>, <span class="s">"Next.js"</span>] },</span>
+<span class="l">  idiomas<span class="o">:</span> {</span>
+<span class="l">    español<span class="o">:</span> <span class="s">"lengua materna"</span>,</span>
+<span class="l">    inglés<span class="o">:</span> <span class="s">"B2"</span>,</span>
+<span class="l">  },</span>
+<span class="l">  disponible<span class="o">:</span> <span class="b">true</span>,</span>
+<span class="l">  contacto<span class="o">:</span> <span class="s">"hola@tudominio.com"</span>,</span>
+<span class="l">}<span class="caret" aria-hidden="true"></span></span></code></pre>
+</figure>
+
+
+<script>
+/* Ventana de código: las líneas entran una a una al llegar a ella (solo una vez). Sin JS, el código se ve entero. */
+(() => {
+  const el = document.querySelector('[data-code]');
+  if (!el) return;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) el.classList.add('code--anim');   // a partir de aquí las líneas esperan
+  el.querySelectorAll('.l').forEach((l, i) => l.style.setProperty('--i', i));                     // retraso de 120 ms por línea
+  // Entran cuando un tercio de la ventana ya se ve (se mira al cargar, al hacer scroll y cada medio segundo por si acaso)
+  const llegar = () => {
+    const r = el.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight - r.height * 0.35) { el.classList.add('is-in'); removeEventListener('scroll', llegar); clearInterval(id); }
+  };
+  addEventListener('scroll', llegar, { passive: true });
+  const id = setInterval(llegar, 500);
+  llegar();
+})();
+
+</script>
+<script>(function(){var max=0;function send(){var h=Math.ceil(document.body.getBoundingClientRect().height);if(h>max){max=h;parent.postMessage({demoH:h},'*');}}
+if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();})();</script>
+</body></html>

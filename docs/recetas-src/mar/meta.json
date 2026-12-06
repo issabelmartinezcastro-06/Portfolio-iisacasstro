@@ -1,0 +1,9 @@
+{
+  "id": "mar",
+  "cls": "t-publicar",
+  "k": "receta prompt mar olas canvas pez salta juego hero fondo animado niveles tormenta lluvia rayos interactivo",
+  "title": "Mar vivo en canvas con un pez que salta",
+  "tag": "Prompt + código",
+  "desc": "Un fondo de portada dibujado en canvas: tres capas de olas, un pez que nada sobre la ola y salta con ↑, Espacio o un clic (o solo, si nadie lo toca), y cinco niveles del mar, de la calma a la tormenta, con lluvia y rayos. El cielo se oscurece con el nivel. Sirve para la portada de un juego o de cualquier cosa con personalidad. HTML, CSS y JS puros.",
+  "when": "Pega el prompt en Claude Code dentro de tu proyecto y añade el código de abajo como referencia."
+}

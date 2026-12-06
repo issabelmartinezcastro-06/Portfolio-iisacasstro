@@ -1,0 +1,42 @@
+<!-- La lista de versiones, de la más nueva a la más antigua. Cada <article> lleva:
+     id          para que los puntos de la línea de días puedan bajar hasta él
+     data-v      el número, sin la «v» (sale en grande en la columna izquierda)
+     data-date   la fecha corta que sale bajo ese número
+     <time datetime="AAAA-MM-DD">  la fecha real: de aquí se colocan los puntos de la línea de días -->
+<section class="vers" aria-label="Historial de versiones">
+  <div class="vers__grid">
+
+    <!-- Columna fija: solo visual. La línea de días (data-axis) la dibuja el JS. -->
+    <aside class="rail" aria-label="Línea de días">
+      <p class="rail__v" data-rv aria-hidden="true">v2.1.0</p>
+      <p class="rail__d" data-rd aria-hidden="true">12 de diciembre</p>
+      <div class="rail__axis" data-axis role="group" aria-label="Versiones colocadas por día"></div>
+    </aside>
+
+    <div class="ver-list">
+      <article class="ver" id="v2-1-0" data-v="2.1.0" data-date="12 de diciembre" aria-labelledby="v2-1-0-h">
+        <h2 class="ver__h" id="v2-1-0-h"><span class="ver__n">v2.1.0</span><time datetime="2026-12-12">12 de diciembre de 2026</time></h2>
+        <ul class="ver__b"><li>Modo oscuro: se activa solo según el sistema y se puede cambiar desde el menú.</li><li>Las exportaciones a PDF son el doble de rápidas.</li></ul>
+      </article>
+      <article class="ver" id="v2-0-1" data-v="2.0.1" data-date="10 de diciembre" aria-labelledby="v2-0-1-h">
+        <h2 class="ver__h" id="v2-0-1-h"><span class="ver__n">v2.0.1</span><time datetime="2026-12-10">10 de diciembre de 2026</time></h2>
+        <ul class="ver__b"><li>Corregido un error que cerraba la aplicación al abrir proyectos muy grandes.</li></ul>
+      </article>
+      <article class="ver" id="v2-0-0" data-v="2.0.0" data-date="10 de diciembre" aria-labelledby="v2-0-0-h">
+        <h2 class="ver__h" id="v2-0-0-h"><span class="ver__n">v2.0.0</span><time datetime="2026-12-10">10 de diciembre de 2026</time></h2>
+        <ul class="ver__b"><li>Nuevo diseño de toda la aplicación, con menos pasos para llegar a lo importante.</li><li>Cuentas de equipo: invita a otras personas y comparte proyectos.</li><li>Cambia el formato de los archivos guardados: los antiguos se convierten solos al abrirlos.</li></ul>
+      </article>
+      <article class="ver" id="v1-1-0" data-v="1.1.0" data-date="2 de diciembre" aria-labelledby="v1-1-0-h">
+        <h2 class="ver__h" id="v1-1-0-h"><span class="ver__n">v1.1.0</span><time datetime="2026-12-02">2 de diciembre de 2026</time></h2>
+        <ul class="ver__b"><li>Búsqueda dentro de los proyectos.</li><li>Atajos de teclado para las acciones más usadas.</li></ul>
+      </article>
+      <article class="ver" id="v1-0-0" data-v="1.0.0" data-date="28 de noviembre" aria-labelledby="v1-0-0-h">
+        <h2 class="ver__h" id="v1-0-0-h"><span class="ver__n">v1.0.0</span><time datetime="2026-11-28">28 de noviembre de 2026</time></h2>
+        <ul class="ver__b"><li>La primera versión pública.</li><li>Crear, guardar y exportar proyectos.</li></ul>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<script src="versiones.js" defer></script> <!-- el JS de abajo, guardado en versiones.js -->

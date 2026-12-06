@@ -1,0 +1,20 @@
+Añade a mi web una cuenta atrás hasta la próxima clase (o el próximo evento que se repite cada semana). HTML, CSS y JavaScript puros, sin librerías de fechas.
+
+Aspecto:
+- Una tarjeta muy redondeada y centrada, con un título («Próxima clase») y cuatro cifras grandes, cada una en su caja: Días, Horas, Minutos y Segundos, con su etiqueta pequeña debajo.
+- Debajo, en una línea, la fecha y hora de la próxima clase en la zona horaria de quien visita la página (por ejemplo «sábado, 6 de diciembre, 19:00 GMT-3»), con la primera letra en mayúscula.
+
+Comportamiento:
+1. El horario se declara en el propio HTML con atributos data-*: data-tz (la zona horaria de la clase, nombre IANA como America/Santiago), data-weekday (0 domingo … 6 sábado), data-hour y data-minute (la hora en esa zona). Así se cambia el horario sin tocar el JS.
+2. Calcula el siguiente instante en que llega ese día y hora: convierte la hora «de pared» de esa zona a un instante UTC con Intl.DateTimeFormat (sin librerías), para que funcione igual con los cambios de hora de verano. Si hoy es ese día y la hora ya pasó, salta a la semana siguiente.
+3. Se actualiza cada segundo con setInterval. Las cifras llevan siempre dos dígitos (01, 09) y font-variant-numeric: tabular-nums para que no bailen. Antes de calcular muestran «--» y la caja ya ocupa su sitio, sin saltos de maquetación.
+4. La fecha de la línea de abajo se escribe con Intl.DateTimeFormat en el idioma y la zona de quien visita, y solo se vuelve a escribir cuando cambia la clase de destino.
+5. Para probar otras zonas, acepta ?tz=America/Santiago en la dirección de la página (si el nombre no es válido, lo ignora).
+6. Para un evento único, en vez del horario semanal se usa data-at con una fecha ISO y su desfase (por ejemplo 2027-03-06T19:00:00-03:00). Al llegar a cero se queda en 00.
+
+Calidad:
+- Las cifras van en un contenedor con role="timer" y la sección con aria-label; sin aria-live, para que el lector de pantalla no hable cada segundo.
+- Usa los colores y tipografías de mi web mediante variables CSS (--bg, --card, --ink, --muted, --accent, --font-display); no pongas colores fijos.
+- Cajas de 72 px de ancho en móvil y 112 px desde tablet; cifras de 30 px en móvil y 60 px en escritorio.
+
+El horario, el título y los textos salen de mis datos reales: no inventes días ni horas. Abajo tienes el HTML, el CSS y el JS de una versión que ya funciona, con un horario de ejemplo, para que la adaptes en vez de empezar de cero.

@@ -1,0 +1,9 @@
+{
+  "id": "versiones",
+  "cls": "t-estilo",
+  "k": "receta prompt versiones historial changelog novedades línea de tiempo fechas scroll versión notas de versión",
+  "title": "Historial de versiones con línea de días",
+  "tag": "Prompt + código",
+  "desc": "Un historial de versiones (changelog) con una columna fija a la izquierda: el número de la versión que estás leyendo, en grande y con un giro al cambiar, su fecha y una línea de días con un punto por versión colocado según su fecha. Al hacer scroll se activa la versión que toca; al pulsar un punto, se baja hasta ella. Los puntos se colocan solos a partir de las fechas. HTML, CSS y JS puros.",
+  "when": "Pega el prompt en Claude Code dentro de tu proyecto y añade el código de abajo como referencia."
+}

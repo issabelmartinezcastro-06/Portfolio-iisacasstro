@@ -1,0 +1,9 @@
+{
+  "id": "editor",
+  "cls": "t-construir",
+  "k": "receta prompt editor código ventana typescript objeto perfil líneas números resaltado sobre mí",
+  "title": "Perfil escrito como código en una ventana de editor",
+  "tag": "Prompt + código",
+  "desc": "Tu perfil (o cualquier ficha) escrito como un objeto de código dentro de una ventana de editor: barra con nombre de archivo y lenguaje, números de línea, colores de sintaxis y un cursor al final. Las líneas entran una a una al llegar a ella y la línea bajo el ratón se resalta en acento. El texto es real, no una imagen. HTML, CSS y JS puros.",
+  "when": "Pega el prompt en Claude Code dentro de tu proyecto y añade el código de abajo como referencia."
+}

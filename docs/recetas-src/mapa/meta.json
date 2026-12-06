@@ -1,0 +1,9 @@
+{
+  "id": "mapa",
+  "cls": "t-construir",
+  "k": "receta prompt mapa herramientas stack proyecto interactivo iconos portfolio svg dock selector contador",
+  "title": "Mapa de herramientas por proyecto",
+  "tag": "Prompt + código",
+  "desc": "Una sección de «Stack» interactiva y reutilizable: eliges un proyecto y se iluminan, unidas por líneas, las herramientas que usó, de la app a la base de datos. Incluye la columna izquierda (título, selector de proyectos en píldoras y contador) y el mapa de la derecha, con efecto dock al acercar el ratón. HTML, CSS y JS puros.",
+  "when": "Pega el prompt en Claude Code dentro de tu proyecto y añade el código de abajo como referencia."
+}

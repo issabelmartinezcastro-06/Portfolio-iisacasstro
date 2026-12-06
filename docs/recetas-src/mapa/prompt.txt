@@ -1,0 +1,23 @@
+Añade a mi web una sección «Stack» con un mapa interactivo de las herramientas que usé en cada proyecto. HTML, CSS y JavaScript puros, sin librerías ni framework.
+
+Layout en dos columnas (en móvil, una debajo de otra):
+- Columna izquierda: una etiqueta pequeña con punto de acento («02 / Stack»), el título, una frase de apoyo, y debajo el selector de proyectos y el contador.
+  · Selector: un botón en forma de píldora por proyecto (no una lista ni tarjetas), que se reparten en varias filas. Cada píldora lleva un círculo con las iniciales del proyecto.
+  · Contador, justo debajo del selector: un número grande que cuenta hacia arriba hasta cuántas herramientas usó el proyecto elegido, con su nombre y una descripción corta al lado. Sin selección muestra el total del stack.
+- Columna derecha: el mapa. Una fila por capa (por ejemplo Frontend, Backend, Datos, Cloud, Pruebas), con la etiqueta de la capa en mono y mayúsculas a la izquierda y las herramientas como fichas cuadradas con su logo y su nombre debajo.
+
+Comportamiento:
+1. Al pasar el ratón por una píldora (o al enfocarla con el teclado) se iluminan las fichas que usa ese proyecto, con borde y resplandor del color de acento, y el resto baja al 20 % de opacidad. Al hacer clic se fija la selección; otro clic la quita.
+2. Cada ficha indica en data-in las claves de los proyectos que la usan. Las que lleven «noline» se iluminan pero no se unen con líneas.
+3. Las fichas iluminadas se unen con curvas Bézier dibujadas en un SVG superpuesto al mapa, de arriba abajo: cada ficha de una capa con todas las de la siguiente capa que tenga herramientas iluminadas. Las líneas se dibujan con una animación de stroke-dashoffset (0,8 s) y se recalculan al cambiar el tamaño de la ventana.
+4. Efecto «dock» de Mac: al acercar el ratón al mapa, las fichas cercanas crecen hasta un 42 % y suben unos píxeles, con caída suave según la distancia. Solo con ratón y medido con requestAnimationFrame.
+
+Calidad:
+- Cada herramienta tiene su nombre en texto real (accesible), los botones usan aria-pressed y el contador aria-live="polite".
+- Con prefers-reduced-motion: sin efecto dock, el número cambia sin contar y las líneas salen ya dibujadas.
+- En móvil la etiqueta de cada capa pasa encima de sus fichas; las zonas de toque, de 44 px como mínimo.
+- Usa los colores y tipografías de mi web mediante variables CSS (--accent, --accent-ink, --ink, --muted, --line, --bg, --font-display, --font-mono); no pongas colores fijos.
+- Los logos son SVG sueltos; los negros sobre fondo oscuro los inviertes con la clase «invert».
+- Si la sección es más alta que la pantalla, deja que crezca con su contenido sin montarse sobre la siguiente.
+
+Los datos (proyectos, capas y qué herramienta usa cada proyecto) salen de mi contenido real: no inventes herramientas ni proyectos. Abajo tienes el HTML, el CSS y el JS de una versión que ya funciona, con datos de ejemplo («Proyecto A, B, C»), para que la adaptes en vez de empezar de cero.

@@ -1,0 +1,9 @@
+{
+  "id": "lanyard",
+  "cls": "t-estilo",
+  "k": "receta prompt lanyard tarjeta identificación colgante cuerda física verlet arrastrar lanzar girar 3d hero credencial",
+  "title": "Tarjeta de identificación colgante",
+  "tag": "Prompt + código",
+  "desc": "Una tarjeta con cuerda física que cuelga del borde de arriba: al entrar cae y rebota en la cuerda, se balancea y se queda quieta. Se agarra y se lanza, se inclina en 3D hacia el ratón con un brillo que la sigue, y un toque (o Intro / Espacio) le da la vuelta para ver la otra cara. HTML, CSS y JS puros, con la cuerda dibujada en un canvas.",
+  "when": "Pega el prompt en Claude Code dentro de tu proyecto y añade el código de abajo como referencia."
+}

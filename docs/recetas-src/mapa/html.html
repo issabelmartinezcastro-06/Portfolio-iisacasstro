@@ -1,0 +1,54 @@
+<section class="stack" id="stack" style="background:var(--bg);color:var(--ink)">
+
+  <!-- ═══ IZQUIERDA: texto, selector de proyectos y contador ═══ -->
+  <div class="stack__left">
+    <p class="kick">02 <span>/ Stack</span></p>
+    <h2>Qué herramientas usé en cada producto</h2>
+    <p class="stack__lead">Elige un proyecto y el mapa muestra su camino, de la app a la base de datos.</p>
+
+    <!-- Selector: un botón por proyecto.
+         data-proj = clave corta (la misma que usas en data-in del mapa)
+         data-name y data-sub salen en el contador. El <i> son las iniciales. -->
+    <div class="pick" role="group" aria-label="Elige un proyecto">
+      <button class="pick__b" type="button" data-proj="a" data-name="Proyecto A" data-sub="Descripción corta de A" aria-pressed="false"><i aria-hidden="true">PA</i>Proyecto A</button>
+      <button class="pick__b" type="button" data-proj="b" data-name="Proyecto B" data-sub="Descripción corta de B" aria-pressed="false"><i aria-hidden="true">PB</i>Proyecto B</button>
+      <button class="pick__b" type="button" data-proj="c" data-name="Proyecto C" data-sub="Descripción corta de C" aria-pressed="false"><i aria-hidden="true">PC</i>Proyecto C</button>
+      <!-- …uno por proyecto -->
+    </div>
+
+    <!-- Contador: lo rellena el JS (el número cuenta hacia arriba). Pon como valor inicial el total de herramientas. -->
+    <div class="pick__out" aria-live="polite">
+      <span class="pick__n" aria-hidden="true">6</span>
+      <b class="pick__t">Todo el stack</b>
+      <p class="pick__d">6 herramientas. Elige un proyecto.</p>
+    </div>
+  </div>
+
+  <!-- ═══ DERECHA: el mapa ═══
+       Una fila (.map__row) por capa, de arriba abajo; data-row = número de fila (0, 1, 2…).
+       data-in = claves de los proyectos que usan esa herramienta, separadas por espacios.
+       Añade "noline" en data-in si no quieres que se una con líneas (ej. una herramienta transversal).
+       Cada herramienta lleva su nombre en texto: es lo que lee un lector de pantalla. -->
+  <div class="map" data-map>
+    <svg aria-hidden="true"></svg>
+
+    <div class="map__row"><h3>Frontend</h3><ul class="map__tools">
+      <li class="tool" data-row="0" data-in="a b" data-name="React"><span class="tool__ico"><img src="icons/react.svg" alt="" width="28" height="28"></span><span class="tool__name">React</span></li>
+    </ul></div>
+
+    <div class="map__row"><h3>Backend</h3><ul class="map__tools">
+      <li class="tool" data-row="1" data-in="a b c" data-name="Node.js"><span class="tool__ico"><img src="icons/nodejs.svg" alt="" width="28" height="28"></span><span class="tool__name">Node.js</span></li>
+      <li class="tool" data-row="1" data-in="c" data-name="Go"><span class="tool__ico"><img class="ic-wide" src="icons/go.svg" alt="" width="28" height="28"></span><span class="tool__name">Go</span></li>
+    </ul></div>
+
+    <div class="map__row"><h3>Datos</h3><ul class="map__tools">
+      <li class="tool" data-row="2" data-in="a c" data-name="PostgreSQL"><span class="tool__ico"><img src="icons/postgres.svg" alt="" width="28" height="28"></span><span class="tool__name">PostgreSQL</span></li>
+    </ul></div>
+
+    <div class="map__row"><h3>Pruebas</h3><ul class="map__tools">
+      <li class="tool" data-row="3" data-in="a b c noline" data-name="Jest"><span class="tool__ico"><img src="icons/jest.svg" alt="" width="28" height="28"></span><span class="tool__name">Jest</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<script src="stack-map.js" defer></script> <!-- el JS de abajo, guardado en stack-map.js -->

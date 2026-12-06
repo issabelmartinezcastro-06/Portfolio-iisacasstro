@@ -1,0 +1,9 @@
+{
+  "id": "deslizador",
+  "cls": "t-construir",
+  "k": "receta prompt deslizador slide to unlock contacto correo botón arrastrar cierre footer",
+  "title": "Deslizador para escribirme",
+  "tag": "Prompt + código",
+  "desc": "Un botón de contacto táctil: arrastras hasta el final y se abre tu correo (o WhatsApp, o un calendario). Con relleno de acento, texto que se lee a ambos lados, vuelta elástica si no llegas y alternativa para teclado y para quien no arrastra. HTML, CSS y JS puros.",
+  "when": "Pega el prompt en Claude Code dentro de tu proyecto y añade el código de abajo como referencia."
+}

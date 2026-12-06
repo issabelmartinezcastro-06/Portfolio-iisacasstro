@@ -1,0 +1,65 @@
+/* ── Variables: cámbialas por las de tu web ── */
+:root {
+  --bg: #0f1218;          /* fondo de la página */
+  --surface: #181c25;     /* fondo de la ventana de navegador */
+  --ink: #f4f5f7;         /* texto principal */
+  --muted: #98a0ae;       /* texto secundario */
+  --line: rgba(255,255,255,.14);  /* líneas finas */
+  --accent: #c6f19d;      /* color de acento (barra, haz y etiquetas) */
+  --font-display: system-ui, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+}
+
+.work { max-width: 1200px; margin: 0 auto; padding: 72px 36px; color: var(--ink); background: var(--bg); font-family: system-ui, sans-serif; }
+.kick { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font: 500 13px/1 var(--font-mono); color: var(--accent); }
+.kick::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 22%, transparent); }
+.kick span { color: var(--muted); }
+.work h2 { margin: 0 0 40px; font: 400 clamp(30px, 4vw, 52px)/1.05 var(--font-display); letter-spacing: -0.03em; }
+
+/* Dos columnas: lista a la izquierda, vista previa a la derecha (apiladas en móvil) */
+.work__grid { display: grid; gap: 40px; align-items: start; }
+@media (min-width: 720px) { .work__grid { grid-template-columns: 5fr 7fr; gap: 48px; } }
+
+/* La lista numerada */
+.work__list { margin: 0; padding: 0; list-style: none; }
+.work__list > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; min-height: 44px; padding-block: 16px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.work__list > li:first-child { padding-top: 0; }
+.work__name { display: flex; align-items: baseline; gap: 16px; font: 400 22px/1.2 var(--font-display); letter-spacing: -0.01em; }
+.work__n { flex: none; width: 28px; font: 400 13px/1 var(--font-mono); color: var(--muted); }
+.work__list > li > p { grid-column: 1; margin: 0; padding-left: 44px; color: var(--muted); }
+.work__value { grid-column: 2; grid-row: 1; align-self: center; font: 400 13px/1.4 var(--font-mono); color: var(--accent); }
+/* La barra de acento de la fila activa (crece de arriba abajo) */
+.work__list > li::before { content: ""; position: absolute; left: -14px; top: 12px; bottom: 12px; width: 2px; background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.work__list > li:first-child::before { top: 0; }
+.work__list > li.is-on::before, .work__list > li:hover::before, .work__list > li:focus-visible::before { transform: scaleY(1); }
+.work__list > li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* La vista previa */
+.work__item { display: grid; gap: 12px; }
+.work__item[hidden] { display: none; }
+.work__item h3 { margin: 12px 0 0; font: 400 22px/1.2 var(--font-display); }
+.work__item p { margin: 0; max-width: 60ch; }
+.work__tags { font: 400 13px/1.5 var(--font-mono); color: var(--accent); }
+.work__links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.link { color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--accent); }
+
+/* Ventana de navegador */
+.browser { position: relative; margin: 0; overflow: hidden; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgba(0,0,0,.7); }
+.browser__bar { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 16px; border-bottom: 1px solid var(--line); font: 400 12px/1 var(--font-mono); color: var(--muted); }
+.browser__dots { display: flex; gap: 6px; }
+.browser__dots i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 22%, transparent); }
+.browser__url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 10px; border-radius: 6px; background: color-mix(in oklab, var(--ink) 6%, transparent); }
+.browser__url b { color: var(--accent); font-weight: 400; }
+/* La captura (img o, en este ejemplo, un degradado) */
+.browser > img, .shot { display: block; width: 100%; height: auto; aspect-ratio: 12 / 5; object-fit: cover; object-position: 50% 0; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.shot { background: radial-gradient(circle at 25% 30%, var(--g1), transparent 60%), radial-gradient(circle at 80% 70%, var(--g2), transparent 60%), var(--surface); }
+.work__pane:hover .browser > img, .work__pane:hover .shot { transform: scale(1.02); }
+
+/* Haz de luz que da una vuelta al borde al pasar el ratón */
+@property --beam-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.beam::after { content: ""; position: absolute; inset: 0; z-index: 2; padding: 2px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+  background: conic-gradient(from var(--beam-a), transparent 0 72%, color-mix(in oklab, var(--accent) 40%, transparent) 86%, var(--accent) 96%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.work__pane:hover .beam::after { opacity: 1; animation: beam-run 1.8s linear 1 both; }
+@keyframes beam-run { from { --beam-a: 0deg; } to { --beam-a: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .beam::after { animation: none !important; } .work__pane:hover .browser > img, .work__pane:hover .shot { transform: none; } }

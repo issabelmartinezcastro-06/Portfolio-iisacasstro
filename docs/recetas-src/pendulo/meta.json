@@ -1,0 +1,12 @@
+{
+  "id": "pendulo",
+  "cls": "t-publicar",
+  "k": "receta prompt péndulo cabecera hero negativo cordón balanceo física arrastrar animación",
+  "title": "Cabecera partida por un péndulo",
+  "tag": "Prompt + código",
+  "desc": "Una cabecera de la que cuelga un cordón que se balancea. La línea del cordón es un corte limpio entre dos versiones de la misma cabecera: a un lado la normal y al otro la misma en negativo. Del cordón cuelga un objeto de tu marca (aquí, una carta de colores) que se puede agarrar y lanzar, o mover con las flechas del teclado. Física de péndulo doble, con botón de pausa. Adaptado del «Pendulum Wipe Hero» de 21st.dev. HTML, CSS y JS puros.",
+  "when": "Pega el prompt en Claude Code dentro de tu proyecto y añade el código de abajo como referencia.",
+  "demoTitle": "cabecera-pendulo.html",
+  "demoCss": "",
+  "frameH": 520
+}

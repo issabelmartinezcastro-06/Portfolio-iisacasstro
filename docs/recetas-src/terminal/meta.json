@@ -1,0 +1,9 @@
+{
+  "id": "terminal",
+  "cls": "t-estilo",
+  "k": "receta prompt terminal consola comando deploy zsh escribe bucle ventana animación cli",
+  "title": "Terminal que escribe y ejecuta un comando",
+  "tag": "Prompt + código",
+  "desc": "Una ventana de terminal que teclea un comando, lo ejecuta y va soltando las líneas de salida una a una: una barra de progreso fina, una línea por tarea con su spinner y su tick, un resumen y un «En producción» con check verde. Después las líneas antiguas suben y empieza otra vuelta. Para contar cómo despliegas o cómo trabajas. HTML, CSS y JS puros.",
+  "when": "Pega el prompt en Claude Code dentro de tu proyecto y añade el código de abajo como referencia."
+}

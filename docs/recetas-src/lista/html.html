@@ -1,0 +1,55 @@
+<section class="work" id="proyectos" aria-labelledby="proyectos-h">
+  <p class="kick">01 <span>/ Proyectos</span></p>
+  <h2 id="proyectos-h">Tres productos en producción</h2>
+
+  <!-- data-peek agrupa la lista y las vistas previas. La clave de cada fila (data-peek-to)
+       tiene que ser la misma que la de su vista previa (data-peek-for). -->
+  <div class="work__grid" data-peek>
+
+    <ol class="work__list">
+      <li data-peek-to="a" tabindex="0"><span class="work__name"><span class="work__n">01</span>Proyecto A</span><p>Descripción corta de A</p><span class="work__value">App y web</span></li>
+      <li data-peek-to="b" tabindex="0"><span class="work__name"><span class="work__n">02</span>Proyecto B</span><p>Descripción corta de B</p><span class="work__value">Web</span></li>
+      <li data-peek-to="c" tabindex="0"><span class="work__name"><span class="work__n">03</span>Proyecto C</span><p>Descripción corta de C</p><span class="work__value">Juego</span></li>
+    </ol>
+
+    <div class="work__pane">
+      <!-- Una vista previa por proyecto. La primera visible; las demás con hidden.
+           En .shot pon tu captura: <img src="img/a.jpg" alt="Portada de …" width="1280" height="720">.
+           Aquí es un degradado de ejemplo. -->
+      <article class="work__item" data-peek-for="a">
+        <figure class="browser beam">
+          <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">https://<b>proyecto-a</b>.com</span></div>
+          <div class="shot" style="--g1:#7c5cff;--g2:#22d3ee" role="img" aria-label="Portada de proyecto-a.com"></div>
+        </figure>
+        <h3>Proyecto A, de la app al servidor</h3>
+        <p>Qué es, qué problema resuelve y qué parte hiciste tú. Dos o tres líneas.</p>
+        <p class="work__tags">React · Node.js · PostgreSQL</p>
+        <p class="work__links"><a class="link" href="#">Ver proyecto-a.com</a></p>
+      </article>
+
+      <article class="work__item" data-peek-for="b" hidden>
+        <figure class="browser beam">
+          <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">https://<b>proyecto-b</b>.com</span></div>
+          <div class="shot" style="--g1:#f97316;--g2:#fde047" role="img" aria-label="Portada de proyecto-b.com"></div>
+        </figure>
+        <h3>Proyecto B, herramienta web</h3>
+        <p>Qué es, qué problema resuelve y qué parte hiciste tú. Dos o tres líneas.</p>
+        <p class="work__tags">Astro · TypeScript · Vitest</p>
+        <p class="work__links"><a class="link" href="#">proyecto-b.com</a></p>
+      </article>
+
+      <article class="work__item" data-peek-for="c" hidden>
+        <figure class="browser beam">
+          <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">https://<b>proyecto-c</b>.com</span></div>
+          <div class="shot" style="--g1:#10b981;--g2:#0ea5e9" role="img" aria-label="Portada de proyecto-c.com"></div>
+        </figure>
+        <h3>Proyecto C, juego para PC</h3>
+        <p>Qué es, qué problema resuelve y qué parte hiciste tú. Dos o tres líneas.</p>
+        <p class="work__tags">Unity · C#</p>
+        <p class="work__links"><a class="link" href="#">Ver proyecto-c.com</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script src="peek.js" defer></script> <!-- el JS de abajo, guardado en peek.js -->

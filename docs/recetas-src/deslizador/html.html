@@ -1,0 +1,19 @@
+<!-- Pon esto donde quieras el deslizador (por ejemplo en tu sección de contacto).
+     data-href = lo que se abre al llegar al final: mailto:, un enlace de WhatsApp, un calendario… -->
+<div class="slide" data-slide data-href="mailto:tu@correo.com?subject=Hola">
+  <!-- Etiqueta clara (se ve sobre el fondo) y la misma en oscuro dentro del relleno de acento:
+       así el texto se lee bien a ambos lados del botón. El orden importa: primero la etiqueta, luego el relleno. -->
+  <span class="slide__label" aria-hidden="true">Desliza para escribirme</span>
+  <div class="slide__fill" aria-hidden="true"><span>Desliza para escribirme</span></div>
+
+  <!-- El botón es un <button> real: se enfoca con el teclado y se activa con Intro, Espacio o la flecha derecha -->
+  <button class="slide__knob" type="button" aria-label="Escribirme: abre tu programa de correo">
+    <svg class="slide__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <svg class="slide__ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+  </button>
+</div>
+
+<!-- Alternativa visible para quien no arrastra: el enlace directo -->
+<p>¿Prefieres otra vía? <a href="mailto:tu@correo.com">tu@correo.com</a></p>
+
+<script src="slide.js" defer></script> <!-- el JS de abajo, guardado en slide.js -->

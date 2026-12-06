@@ -1,0 +1,19 @@
+Añade a mi web una sección «Proyectos» con una lista numerada y una vista previa que cambia al pasar el ratón por cada fila. HTML, CSS y JavaScript puros, sin librerías.
+
+Layout en dos columnas (en móvil, la lista arriba y la vista previa debajo):
+- Columna izquierda: la lista numerada de proyectos. Cada fila tiene el número en mono («01»), el nombre en el tipo de letra de títulos, una línea de descripción debajo y, a la derecha, un valor corto (el tipo: «Web», «App y web»). Filas separadas por una línea fina, no tarjetas.
+- Columna derecha: la vista previa del proyecto elegido dentro de una ventana de navegador (barra con tres puntos y la dirección), con su captura, un título, un párrafo, las tecnologías en mono y de uno a dos enlaces.
+
+Comportamiento:
+1. Cada fila lleva data-peek-to="clave" y cada vista previa data-peek-for="clave". Solo se ve una vista previa a la vez; las demás van con hidden. El cambio es instantáneo, sin fundidos.
+2. Se cambia al pasar el ratón por la fila (solo con ratón), al enfocarla con el teclado (focusin) y al tocarla o hacer clic (para el móvil). Las filas llevan tabindex="0".
+3. La fila activa se marca con una barra vertical del color de acento a su izquierda, que crece de arriba abajo (transform: scaleY). Solo se marca cuando la vista previa está al lado; con la lista apilada no se marca.
+4. Al arrancar se muestra la primera fila. El JS precarga todas las capturas (loading="eager") para que el cambio nunca enseñe un hueco vacío.
+5. Detalle de acabado: al pasar el ratón por la vista previa, un haz de luz del color de acento da una vuelta al borde de la ventana (conic-gradient animado con @property y máscara), y la captura crece un 2 %. Con prefers-reduced-motion, sin haz ni zoom.
+
+Calidad:
+- Usa los colores y tipografías de mi web mediante variables CSS (--accent, --ink, --muted, --line, --bg, --surface, --font-display, --font-mono); no pongas colores fijos.
+- Las capturas llevan alt descriptivo y width/height para que no salte la maquetación.
+- El foco con teclado se ve (outline de acento) y las filas tienen al menos 44 px de alto.
+
+Los proyectos, textos, capturas y enlaces salen de mi contenido real: no inventes nada. Abajo tienes el HTML, el CSS y el JS de una versión que ya funciona, con proyectos de ejemplo y degradados en lugar de capturas, para que la adaptes en vez de empezar de cero.

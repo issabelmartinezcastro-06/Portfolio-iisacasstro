@@ -1,0 +1,21 @@
+Añade a mi web una ventana de terminal animada que teclea un comando y lo ejecuta en bucle, para contar cómo despliego o cómo trabajo. HTML, CSS y JavaScript puros, sin librerías.
+
+Aspecto:
+- Una ventana oscura de 440 px de ancho (100 % en móvil) con esquinas redondeadas. Cabecera de 40 px con tres puntos, el título («usuario/proyecto»), el intérprete en gris («zsh») y, a la derecha, una píldora con el icono de rama y «main».
+- Debajo, la pantalla en tipo mono 13/20: cada línea mide exactamente 20 px (una fila) y no se parte: si no cabe, se recorta con puntos suspensivos.
+- Líneas, en este orden: el prompt con el comando («~/usuario/proyecto $ deploy --todo»), un medidor (barra fina de 96 px del color de acento + «4 de 4 partes»), una línea por tarea con su tick («api: …», «web: …»), una fila en blanco, un resumen clave/valor («Web  mi-proyecto.com») y la línea de estado con un círculo verde con check y «En producción» en negrita. Al final, un prompt nuevo con el cursor parpadeando.
+- El verde del check se mezcla con la tinta (color-mix), para que siga cualquier paleta.
+
+Comportamiento:
+1. La imagen final es el HTML tal como está escrito: así se ve sin JS y con prefers-reduced-motion (sin animación, solo esa imagen).
+2. Cada vuelta (unos 3 s): espera 0,16 s, teclea el comando carácter a carácter (50–80 ms cada uno, con el cursor fijo mientras escribe), pulsa Intro y va añadiendo las líneas de salida clonándolas en orden. Cada tarea llega con un spinner donde irá el tick, a los 150 ms se asienta el tick y la barra avanza un paso (el primer número del contador sube con ella). Después el resumen, el estado con su check y un prompt nuevo, que se queda 0,4 s.
+3. La pantalla mantiene la altura de la imagen final y las líneas antiguas suben por debajo, siempre de 20 en 20 px; la línea que sale por arriba se desvanece entera. Así la vuelta termina exactamente en la imagen final y la siguiente empieza sin saltos.
+4. Las líneas que llegan hacen una subida corta de 4 px con fundido; el tick y el check entran con un pequeño «pop».
+5. Se detiene cuando la ventana no está en pantalla o la pestaña está oculta (comprobando la posición de la ventana y document.hidden).
+
+Calidad:
+- La ventana lleva role="img" y un aria-label que cuenta lo que pasa; las líneas añadidas por el JS van con aria-hidden.
+- Con poco ancho (container query), se ocultan primero los números, luego la rama y la carpeta padre del prompt.
+- Usa los colores y tipografías de mi web mediante variables CSS (--t-bg, --t-ink, --t-muted, --t-line, --t-accent, --t-ok, --font-mono); no pongas colores fijos.
+
+Los comandos, tareas y textos salen de mi trabajo real: no inventes pasos ni dominios. Abajo tienes el HTML, el CSS y el JS de una versión que ya funciona, con datos de ejemplo, para que la adaptes en vez de empezar de cero.

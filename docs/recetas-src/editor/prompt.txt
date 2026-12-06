@@ -1,0 +1,19 @@
+Añade a mi web (por ejemplo en «Sobre mí») una ventana de editor de código con mi perfil escrito como un objeto de TypeScript. HTML, CSS y JavaScript puros, sin librerías.
+
+Aspecto:
+- Una figura de bordes redondeados y fondo muy oscuro, con una sombra larga y un borde fino. Arriba, una barra de 44 px con tres puntos, el nombre del archivo («tunombre.ts») en tinta y el lenguaje («TypeScript») a la derecha, en gris.
+- El código en tipo mono (entre 12 y 15 px según el ancho, interlineado 1,75) con números de línea a la izquierda, en gris, y colores de sintaxis: palabras clave en violeta, nombres de variable en azul, signos en gris verdoso, cadenas en el color de acento y valores especiales (true, números) en naranja.
+- Una línea por objeto/clave, con sangría real (espacios), sin partir líneas: si no caben, la ventana hace scroll horizontal. Al final, un cursor de bloque parpadeando.
+
+Comportamiento:
+1. Al llegar a la ventana (cuando se ve un tercio; se comprueba al cargar, al hacer scroll y cada 0,5 s), las líneas entran una a una: cada una sube desde 10 px a la izquierda con fundido, con un retraso de 120 ms por línea (variable --i). Solo ocurre una vez. El cursor aparece al empezar.
+2. La línea bajo el ratón se resalta: fondo del color de acento al 9 %, el número de línea pasa a acento y las cadenas ganan un pequeño resplandor.
+3. Si el JS falla o no carga, el código se ve completo (las líneas solo se ocultan cuando el JS ya ha marcado la figura para animar).
+4. Con prefers-reduced-motion: sin animación de entrada y cursor fijo.
+
+Calidad:
+- El código es texto real (no una imagen): se puede seleccionar y lo lee un lector de pantalla. La figura lleva aria-label y la barra, aria-hidden.
+- Los números de línea son de CSS (counter), no están en el texto, así que no se copian.
+- Usa los colores y tipografías de mi web mediante variables CSS (--ink, --muted, --line, --accent, --font-mono); los colores de sintaxis van como variables también (--c-k, --c-v, --c-o, --c-b); no pongas colores fijos sueltos.
+
+El contenido del objeto sale de mis datos reales (rol, tecnologías, idiomas, contacto): no inventes nada. Abajo tienes el HTML, el CSS y el JS de una versión que ya funciona, con datos de ejemplo, para que la adaptes en vez de empezar de cero.

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ejemplo: Terminal que escribe y ejecuta un comando</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{display:flow-root;background:var(--bg,#fff);color:var(--ink,#111);font-family:system-ui,sans-serif}
+/* ── Variables: cámbialas por las de tu web ── */
+:root {
+  --t-bg: #0f1a12;        /* fondo de la ventana */
+  --t-ink: #f2f6ef;       /* texto fuerte (comando, estado) */
+  --t-muted: #8a9a8a;     /* texto apagado (prompt, rutas) */
+  --t-line: rgba(255,255,255,.1);  /* línea bajo la cabecera */
+  --t-accent: #c6f19d;    /* barra de progreso */
+  --t-ok: #3fb97a;        /* círculo del check */
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.term { width: 440px; max-width: 100%; overflow: hidden; border-radius: 14px; background: var(--t-bg); color: color-mix(in oklab, var(--t-ink) 80%, var(--t-bg));
+  box-shadow: 0 0 0 1px var(--t-line), 0 30px 60px -30px rgba(0,0,0,.7); container: term / inline-size; }
+.term__head { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px 0 14px; border-bottom: 1px solid var(--t-line); background: color-mix(in oklab, var(--t-ink) 4%, var(--t-bg)); min-width: 0; font: 500 13px/16px system-ui, sans-serif; }
+.term__dots { display: flex; gap: 6px; } .term__dots i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in oklab, var(--t-ink) 22%, transparent); }
+.term__title { min-width: 0; margin-left: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--t-ink); }
+.term__meta { font-weight: 400; color: var(--t-muted); } .term__spacer { flex: 1; }
+.term__branch { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--t-line); font: 400 12px/1 var(--font-mono); color: var(--t-muted); }
+.term__branch svg { width: 13px; height: 13px; }
+
+/* La pantalla: su altura es la de la imagen final; en la animación se fija y las líneas suben por debajo, de fila en fila */
+.term__screen { position: relative; overflow: hidden; -webkit-mask: linear-gradient(to bottom, transparent, #000 12px); mask: linear-gradient(to bottom, transparent, #000 12px); }
+.term__track { position: relative; padding: 12px 0; font: 13px/20px var(--font-mono); transition: transform 120ms cubic-bezier(.2,.8,.2,1); }
+.term__ln { display: flex; align-items: center; gap: 10px; height: 20px; padding: 0 16px; min-width: 0; white-space: pre; transition: opacity 120ms cubic-bezier(.2,.8,.2,1); }
+.term__ln > * { flex: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.term__ln.is-gone { opacity: 0; }
+
+/* Prompt y comando */
+.term__cmd { gap: 0; }
+.term__cwd, .term__sig { margin-right: 8px; color: var(--t-muted); }
+.term__typed { flex: 0 1 auto; color: var(--t-ink); font-weight: 500; }
+.term__caret { display: block; width: 7px; height: 15px; margin-left: 1px; border-radius: 1px; background: var(--t-ink); animation: term-caret 1s steps(1) infinite; }
+.term.is-typing .term__caret { animation: none; }       /* mientras teclea, cursor fijo */
+.term__cmd.is-ran .term__caret { display: none; }
+@keyframes term-caret { 50% { opacity: 0; } }
+
+/* Medidor, tareas, resumen y estado */
+.term__bar { display: block; width: 96px; height: 3px; border-radius: 2px; background: color-mix(in oklab, var(--t-ink) 12%, var(--t-bg)); overflow: hidden; }
+.term__bar i { display: block; height: 100%; background: var(--t-accent); transform-origin: left center; transform: scaleX(var(--p, 1)); transition: transform 180ms cubic-bezier(.2,.8,.2,1); }
+.term__tick { width: 14px; height: 14px; fill: none; stroke: var(--t-muted); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.term__wait { display: grid; place-items: center; width: 14px; height: 14px; }
+.term__spin { width: 12px; height: 12px; border: 1.75px solid color-mix(in oklab, var(--t-ink) 25%, transparent); border-top-color: var(--t-ink); border-radius: 50%; animation: term-spin 1s linear infinite; }
+@keyframes term-spin { to { transform: rotate(360deg); } }
+.term__path { flex: 0 1 28ch; }
+.term__key { width: 88px; color: var(--t-muted); } .term__val { color: var(--t-ink); }
+.term__done { gap: 8px; } .term__done b { font-weight: 500; color: var(--t-ink); }
+.term__ok { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; overflow: visible;
+  background: color-mix(in oklab, var(--t-ok) 84%, var(--t-ink)); color: var(--t-bg); }
+.term__ok svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Una línea que llega en la animación: subida corta; tick y check entran con un «pop» */
+.term__ln.is-new { animation: term-in 140ms cubic-bezier(.2,.8,.2,1) 110ms backwards; }
+.term__ln.is-new .term__ok { animation: term-pop 240ms cubic-bezier(.2,.8,.2,1) 110ms both; }
+.term__tick.is-new { animation: term-pop 200ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes term-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes term-pop { from { opacity: 0; transform: scale(.6); } }
+
+/* Poco ancho (decide el ancho de la propia ventana): primero los números, luego la rama y la carpeta padre */
+@container term (max-width: 379px) { .term__bar { width: 80px; } }
+@container term (max-width: 299px) { .term__branch, .term__up { display: none; } .term__path { flex: 1 1 0; } .term__ln { padding: 0 12px; } .term__key { width: 80px; } }
+@media (prefers-reduced-motion: reduce) { .term__caret, .term__spin { animation: none; } }
+
+body{background:#0a110c;padding:32px 24px}.term{margin:0 auto}
+</style></head><body>
+<!-- La imagen final de la terminal. El JS repite la vuelta tecleando el comando y soltando las líneas [data-term-out] en orden.
+     Los textos son los tuyos: cambia el comando, las tareas, el resumen y el estado. -->
+<div class="term" data-term role="img" aria-label="Terminal desplegando las tres partes del proyecto: API, web y app">
+  <div class="term__head">
+    <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term__title">usuario/proyecto</span>
+    <span class="term__meta">zsh</span>
+    <span class="term__spacer"></span>
+    <span class="term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
+  </div>
+
+  <div class="term__screen" data-term-screen>
+    <div class="term__track" data-term-track>
+      <!-- El comando que "ya se ejecutó" -->
+      <div class="term__ln term__cmd"><span class="term__cwd">~/<span class="term__up">usuario/</span>proyecto</span><span class="term__sig">$</span><span class="term__typed" data-term-cmd>deploy --todo</span></div>
+
+      <!-- El medidor: la barra avanza con --p (0 a 1) y el primer número del contador sigue a las tareas -->
+      <div class="term__ln" data-term-out data-term-meter><span class="term__bar" style="--p:1"><i></i></span><span class="term__count" data-term-count>3 de 3 partes</span></div>
+
+      <!-- Una línea por tarea (data-term-step): llega con spinner y se asienta con su tick -->
+      <div class="term__ln" data-term-out data-term-step><svg class="term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="term__path">api: Node.js y PostgreSQL</span></div>
+      <div class="term__ln" data-term-out data-term-step><svg class="term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="term__path">web: Next.js</span></div>
+      <div class="term__ln" data-term-out data-term-step><svg class="term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="term__path">app: Flutter, Android</span></div>
+
+      <div class="term__ln" data-term-out aria-hidden="true"></div>
+      <div class="term__ln" data-term-out><span class="term__key">Web</span><span class="term__val">mi-proyecto.com</span></div>
+      <div class="term__ln term__done" data-term-out data-term-done><span class="term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>En producción</b></div>
+
+      <!-- El prompt nuevo, donde el JS teclea el comando de cada vuelta -->
+      <div class="term__ln term__cmd" data-term-next><span class="term__cwd">~/<span class="term__up">usuario/</span>proyecto</span><span class="term__sig">$</span><span class="term__typed"></span><i class="term__caret" aria-hidden="true"></i></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+/* Terminal que teclea un comando y lo ejecuta, en bucle (unos 3 s por vuelta).
+   La imagen final es el HTML tal como está escrito. Cada vuelta teclea el comando en el prompt nuevo y suelta las líneas
+   [data-term-out] en orden, clonadas; las antiguas suben de 20 en 20 px y la vuelta acaba en la imagen final, sin saltos.
+   Con «reducir movimiento» no hace nada: se queda esa imagen. Se detiene fuera de pantalla y con la pestaña oculta. */
+(() => {
+  const root = document.querySelector('[data-term]');
+  if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const screen = root.querySelector('[data-term-screen]');
+  const track = root.querySelector('[data-term-track]');
+  const cmd = root.querySelector('[data-term-cmd]');
+  const next = root.querySelector('[data-term-next]');
+  const outs = [...root.querySelectorAll('[data-term-out]')];
+  const typed = next && next.querySelector('.term__typed');
+  if (!screen || !track || !cmd || !next || !typed || !outs.length) return;
+
+  const text = cmd.textContent;
+  const fresh = next.cloneNode(true);          // el prompt nuevo, vacío y con su cursor, para el final de cada vuelta
+  fresh.removeAttribute('data-term-next');
+  const steps = outs.filter((o) => o.hasAttribute('data-term-step')).length || 1;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const enPantalla = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+
+  // El medidor: la barra en --p (0..1) y el primer número del contador, con el resto del texto como está escrito
+  const meter = (el, k) => {
+    el.querySelector('.term__bar')?.style.setProperty('--p', String(k / steps));
+    const c = el.querySelector('[data-term-count]');
+    if (c) { if (c.dataset.termText == null) c.dataset.termText = c.textContent; c.textContent = c.dataset.termText.replace(/\d+/, String(k)); }
+  };
+
+  // Scroll de 20 en 20 px (cada línea es una fila) y las líneas que salen por arriba se desvanecen enteras
+  const ROW = 20;
+  const pad = () => parseFloat(getComputedStyle(track).paddingTop) || 0;
+  let added = [];
+  const scroll = () => {
+    const over = Math.max(0, track.offsetHeight - screen.clientHeight);
+    const dy = Math.max(0, Math.ceil((over - 2) / ROW)) * ROW;
+    track.style.transform = dy ? `translateY(${-dy}px)` : '';
+    const top = dy + pad();
+    for (const ln of track.children) ln.classList.toggle('is-gone', ln.offsetTop < top - 1);
+  };
+  const add = (el) => {
+    el.classList.add('is-new'); el.classList.remove('is-gone');
+    el.removeAttribute('data-term-out'); el.setAttribute('aria-hidden', 'true');
+    track.append(el); added.push(el); scroll();
+  };
+  // Una tarea llega «en marcha»: un spinner donde irá su tick
+  const running = (el) => {
+    const tick = el.querySelector('.term__tick');
+    if (!tick) return () => {};
+    const w = document.createElement('span');
+    w.className = 'term__wait'; w.innerHTML = '<i class="term__spin"></i>';
+    tick.replaceWith(w);
+    return () => { tick.classList.add('is-new'); w.replaceWith(tick); };
+  };
+  // Vuelta a la imagen final: sin copias, sin scroll, prompt nuevo vacío; nada se anima al volver
+  const reset = () => {
+    added.forEach((el) => el.remove()); added = [];
+    const gone = [...track.querySelectorAll('.is-gone')];
+    gone.forEach((el) => { el.style.transition = 'none'; el.classList.remove('is-gone'); });
+    track.style.transition = 'none'; track.style.transform = ''; screen.style.height = '';
+    typed.textContent = ''; root.classList.remove('is-typing'); next.classList.remove('is-ran');
+    void track.offsetHeight;
+    track.style.transition = ''; gone.forEach((el) => { el.style.transition = ''; });
+  };
+
+  async function vuelta() {
+    reset();
+    screen.style.height = `${screen.offsetHeight}px`;
+    await wait(160);
+    root.classList.add('is-typing');
+    const per = Math.max(50, Math.min(80, 800 / Math.max(1, text.length)));   // 50 a 80 ms por carácter
+    for (let n = 1; n <= text.length; n++) { typed.textContent = text.slice(0, n); await wait(per); }
+    root.classList.remove('is-typing');
+    await wait(100);
+    next.classList.add('is-ran');                       // Intro: el cursor del prompt desaparece
+    let bar = null, k = 0;
+    for (const o of outs) {
+      const c = o.cloneNode(true);
+      if (o.hasAttribute('data-term-meter')) { bar = c; meter(c, 0); }
+      if (o.hasAttribute('data-term-step')) {
+        const asentar = running(c);
+        add(c);
+        await wait(230);                                 // el scroll y un spinner el tiempo justo para leerse
+        asentar();
+        if (bar) meter(bar, ++k);
+        await wait(30);
+      } else {
+        add(c);
+        if (c.textContent.trim()) await wait(o.hasAttribute('data-term-done') ? 260 : 100);   // la fila en blanco llega con la siguiente
+      }
+    }
+    add(fresh.cloneNode(true));
+    await wait(400);
+  }
+  (async () => { for (;;) { while (document.hidden || !enPantalla(root)) await wait(250); await vuelta(); } })();
+})();
+
+</script>
+<script>(function(){var max=0;function send(){var h=Math.ceil(document.body.getBoundingClientRect().height);if(h>max){max=h;parent.postMessage({demoH:h},'*');}}
+if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();})();</script>
+</body></html>

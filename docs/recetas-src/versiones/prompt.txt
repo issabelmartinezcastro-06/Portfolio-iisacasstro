@@ -1,0 +1,19 @@
+Añade a mi web una página (o sección) de «Versiones» con el historial de cambios de mi proyecto y una línea de días que se coloca sola a partir de las fechas. HTML, CSS y JavaScript puros, sin librerías.
+
+Layout en dos columnas (en móvil, solo la lista):
+- Columna izquierda (260 px), fija mientras se hace scroll (position: sticky): el número de la versión que se está leyendo, muy grande y en el color de acento («v2.1.0»); debajo, su fecha en mono y gris; y debajo una línea vertical de días de unos 320 px de alto.
+- Columna derecha: la lista de versiones, de la más nueva a la más antigua, con una línea fina vertical a la izquierda y un círculo en cada versión. Cada versión es un <article> con su número grande, la fecha en <time datetime> y una lista de cambios con un «+» del color de acento como viñeta.
+
+Comportamiento:
+1. La línea de días la construye el JS leyendo los <time datetime> de las versiones: la más nueva arriba (0 %) y la más antigua abajo (100 %), y cada versión es un punto colocado por su fecha. Si varias versiones son del mismo día, sus puntos van uno al lado de otro. Se marcan con una pequeña etiqueta («16 nov») los días que tienen versión y con una marca discreta el resto de días del rango.
+2. Al hacer scroll, la versión activa es la que cruza el 30 % superior de la pantalla: su círculo se rellena del color de acento con un halo, su número se pone en acento, su punto de la línea de días se ilumina y el número y la fecha de la columna izquierda cambian con un pequeño giro (sube 0,5 em y aparece).
+3. Cada punto de la línea es un botón: al pulsarlo, la página baja suavemente hasta esa versión y la activa. Al pasar el ratón o enfocarlo, el punto crece y enseña una etiqueta con su número.
+4. Las versiones aparecen con un fundido y una subida de 14 px al entrar en pantalla. Si el JS no carga, todas se ven. Con prefers-reduced-motion, sin fundido, sin giro y con scroll instantáneo.
+5. Sin IntersectionObserver: se comprueba la posición de cada versión en los eventos de scroll y resize (más fiable dentro de iframes).
+
+Calidad:
+- Cada punto es un <button> con aria-label («Ir a la versión 2.1.0, 12 de diciembre de 2026»); la columna fija es solo visual (aria-hidden) porque el contenido ya está en la lista.
+- Usa los colores y tipografías de mi web mediante variables CSS (--bg, --ink, --muted, --line, --accent, --accent-ink, --font-display, --font-mono); no pongas colores fijos.
+- En pantallas de menos de 700 px se oculta la columna izquierda.
+
+Las versiones, fechas y cambios salen de mi historial real (mis commits o mis notas): no inventes cambios ni fechas. Abajo tienes el HTML, el CSS y el JS de una versión que ya funciona, con versiones de ejemplo, para que la adaptes en vez de empezar de cero.

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ejemplo: Cuenta atrás a la próxima clase o evento</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{display:flow-root;background:var(--bg,#fff);color:var(--ink,#111);font-family:system-ui,sans-serif}
+/* ── Variables: cámbialas por las de tu web ── */
+:root {
+  --bg: #f1ecf8;          /* fondo de la página y de las cajas de cifras */
+  --card: #ffffff;        /* fondo de la tarjeta */
+  --ink: #2a1f3d;         /* texto principal y cifras */
+  --muted: #6d6382;       /* texto secundario */
+  --accent: #6b3fa0;      /* color de acento (título y sombra) */
+  --font-display: Georgia, serif;
+}
+
+/* La tarjeta */
+.cd { max-width: 1100px; margin: 24px auto; padding: clamp(28px, 5vw, 48px); border-radius: 2rem; text-align: center; color: var(--ink); background: var(--card);
+  box-shadow: 0 24px 48px -24px color-mix(in oklab, var(--accent) 35%, transparent); }
+.cd h2 { margin: 0; font: 700 clamp(28px, 4vw, 40px)/1.1 var(--font-display); color: var(--accent); }
+
+/* Las cifras: cajas de ancho fijo, para que no cambie el tamaño al contar */
+.cd__units { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+.cd__unit { width: 72px; }
+.cd__num { padding: 16px 0; border-radius: 16px; background: var(--bg); font: 800 30px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+.cd__unit p { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+
+/* La fecha de la próxima clase: reserva su línea para que la tarjeta no salte al escribirla */
+.cd__date { margin: 24px 0 0; min-height: 1.5em; font-weight: 600; }
+.cd__date::first-letter { text-transform: uppercase; }
+
+@media (min-width: 768px) {
+  .cd__units { gap: 24px; }
+  .cd__unit { width: 112px; }
+  .cd__num { font-size: 60px; }
+  .cd__unit p { font-size: 14px; }
+}
+
+body{padding:24px 16px}
+</style></head><body>
+<!-- Cuenta atrás semanal. Cambia el horario con los data-*:
+     data-tz      zona horaria de la clase (nombre IANA: America/Santiago, Europe/Madrid…)
+     data-weekday día de la semana: 0 domingo, 1 lunes … 6 sábado
+     data-hour / data-minute   la hora en esa zona
+     Para un evento único, quita esos tres y usa data-at="2027-03-06T19:00:00-03:00" -->
+<section class="cd" data-countdown data-tz="America/Santiago" data-weekday="6" data-hour="19" data-minute="0" aria-label="Cuenta atrás para la próxima clase">
+  <h2>Próxima clase</h2>
+
+  <div class="cd__units" role="timer">
+    <div class="cd__unit"><div class="cd__num" data-unit="d">--</div><p>Días</p></div>
+    <div class="cd__unit"><div class="cd__num" data-unit="h">--</div><p>Horas</p></div>
+    <div class="cd__unit"><div class="cd__num" data-unit="m">--</div><p>Minutos</p></div>
+    <div class="cd__unit"><div class="cd__num" data-unit="s">--</div><p>Segundos</p></div>
+  </div>
+
+  <!-- La fecha en la zona horaria de quien visita: la escribe el JS -->
+  <p class="cd__date" data-fecha></p>
+</section>
+
+
+<script>
+/* Cuenta atrás semanal (o a una fecha única). Calcula el siguiente día y hora en la zona horaria de la clase,
+   sin librerías de fechas y respetando los cambios de hora de verano, y cuenta hacia atrás cada segundo.
+   La fecha se enseña en la zona de quien visita. Prueba otras zonas con ?tz=America/Santiago en la dirección. */
+(() => {
+  const el = document.querySelector('[data-countdown]');
+  if (!el) return;
+  const nums = {
+    d: el.querySelector('[data-unit="d"]'), h: el.querySelector('[data-unit="h"]'),
+    m: el.querySelector('[data-unit="m"]'), s: el.querySelector('[data-unit="s"]'),
+  };
+  const fecha = el.querySelector('[data-fecha]');
+  const horario = {
+    timeZone: el.dataset.tz, weekday: +el.dataset.weekday, hour: +el.dataset.hour, minute: +el.dataset.minute,
+  };
+
+  // Zona horaria de quien visita (o la de ?tz=… si es válida)
+  let zonaVisita;
+  const pedida = new URLSearchParams(location.search).get('tz');
+  if (pedida) {
+    try { new Intl.DateTimeFormat('es', { timeZone: pedida }); zonaVisita = pedida; } catch { zonaVisita = undefined; }
+  }
+
+  // ── Fechas en una zona horaria concreta ──
+  function partes(date, timeZone) {
+    const p = new Intl.DateTimeFormat('en-US', {
+      timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
+      hour: 'numeric', minute: 'numeric', second: 'numeric', weekday: 'short',
+    }).formatToParts(date);
+    const get = (t) => p.find((x) => x.type === t).value;
+    return {
+      year: +get('year'), month: +get('month'), day: +get('day'),
+      hour: +get('hour'), minute: +get('minute'), second: +get('second'),
+      weekday: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday')),
+    };
+  }
+  // Diferencia entre la hora de pared de esa zona y UTC, en ms
+  function desfase(date, timeZone) {
+    const p = partes(date, timeZone);
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - date.getTime();
+  }
+  // Convierte una hora «de pared» en esa zona a un instante UTC (dos pasadas: así el cambio de hora no la descuadra)
+  function deZonaAFecha(year, month, day, hour, minute, timeZone) {
+    const intento = Date.UTC(year, month - 1, day, hour, minute);
+    let r = intento - desfase(new Date(intento), timeZone);
+    r = intento - desfase(new Date(r), timeZone);
+    return new Date(r);
+  }
+  // La próxima vez que llega ese día de la semana a esa hora
+  function proxima(ahora, { timeZone, weekday, hour, minute }) {
+    const hoy = partes(ahora, timeZone);
+    for (let suma = 0; suma <= 8; suma++) {
+      const dia = new Date(Date.UTC(hoy.year, hoy.month - 1, hoy.day + suma));
+      if (dia.getUTCDay() !== weekday) continue;
+      const candidata = deZonaAFecha(dia.getUTCFullYear(), dia.getUTCMonth() + 1, dia.getUTCDate(), hour, minute, timeZone);
+      if (candidata.getTime() > ahora.getTime()) return candidata;
+    }
+    return null;
+  }
+
+  const dos = (n) => String(n).padStart(2, '0');
+  let ultimoObjetivo = null;
+
+  function tick() {
+    const ahora = new Date();
+    // Evento único (data-at) o el horario semanal
+    const objetivo = el.dataset.at ? new Date(el.dataset.at) : proxima(ahora, horario);
+    const diff = objetivo ? Math.max(0, objetivo.getTime() - ahora.getTime()) : 0;
+    nums.d.textContent = dos(Math.floor(diff / 86400000));
+    nums.h.textContent = dos(Math.floor(diff / 3600000) % 24);
+    nums.m.textContent = dos(Math.floor(diff / 60000) % 60);
+    nums.s.textContent = dos(Math.floor(diff / 1000) % 60);
+    // La fecha solo se reescribe cuando cambia la clase de destino
+    if (objetivo && (!ultimoObjetivo || objetivo.getTime() !== ultimoObjetivo.getTime())) {
+      ultimoObjetivo = objetivo;
+      fecha.textContent = new Intl.DateTimeFormat('es', {
+        weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit',
+        timeZoneName: 'short', timeZone: zonaVisita,
+      }).format(objetivo);
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+</script>
+<script>(function(){var max=0;function send(){var h=Math.ceil(document.body.getBoundingClientRect().height);if(h>max){max=h;parent.postMessage({demoH:h},'*');}}
+if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();})();</script>
+</body></html>

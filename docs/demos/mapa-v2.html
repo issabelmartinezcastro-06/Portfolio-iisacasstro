@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ejemplo: Mapa de herramientas por proyecto</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{display:flow-root;background:var(--bg,#fff);color:var(--ink,#111);font-family:system-ui,sans-serif}
+/* ── Variables: cámbialas por las de tu web ── */
+:root {
+  --bg: #0f1f10;          /* fondo de la página */
+  --ink: #ffffff;         /* texto principal */
+  --muted: #9aa39a;       /* texto secundario */
+  --line: rgba(255,255,255,.14);  /* líneas finas */
+  --accent: #c6f19d;      /* color de acento (iluminado y líneas) */
+  --accent-ink: #0f1f10;  /* texto sobre el acento */
+  --font-display: system-ui, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+}
+
+/* ── Sección en dos columnas: izquierda (texto + selector + contador), derecha (mapa) ── */
+.stack { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; max-width: 1200px; margin: 0 auto; padding: 96px 24px; }
+@media (max-width: 1023px) { .stack { grid-template-columns: 1fr; } }
+.kick { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font: 500 13px/1 var(--font-mono); letter-spacing: .04em; color: var(--accent); }
+.kick::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 22%, transparent); }
+.kick span { color: var(--muted); }
+.stack h2 { margin: 0 0 16px; font: 400 clamp(32px, 4vw, 56px)/1.05 var(--font-display); letter-spacing: -0.03em; }
+.stack__lead { margin: 0; color: var(--muted); max-width: 46ch; }
+
+/* ── Selector, contador y mapa ── */
+.pick { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; }
+.pick__b { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 8px; border: 0; border-radius: 999px; background: color-mix(in oklab, var(--ink) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 16%, transparent);
+  color: var(--ink); font: 400 17px/1 var(--font-display); letter-spacing: -0.005em; cursor: pointer; transition: background-color .25s, color .25s, box-shadow .25s, transform .2s cubic-bezier(.2,.7,.2,1); }
+.pick__b i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 12%, transparent); font: 500 11px/1 var(--font-mono); font-style: normal; color: var(--accent); transition: background-color .25s, color .25s; }
+.pick__b:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--accent); }
+.pick__b:active { transform: translateY(0) scale(.97); }
+.pick__b:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pick__b.is-on { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.pick__b.is-on i { background: color-mix(in oklab, var(--accent-ink) 16%, transparent); color: var(--accent-ink); }
+.pick__out { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 24px; align-items: center; margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--line); min-height: 92px; }
+.pick__n { grid-row: span 2; font: 400 clamp(52px, 5vw, 72px)/1 var(--font-mono); color: var(--accent); letter-spacing: -0.04em; min-width: 2ch; font-variant-numeric: tabular-nums; }
+.pick__t { font: 400 22px/1.2 var(--font-display); align-self: end; }
+.pick__d { margin: 0; color: var(--muted); font: 400 14px/1.4 var(--font-mono); align-self: start; }
+.map { position: relative; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.map svg path { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; opacity: .8; transition: stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1); }
+.map__row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.map__row:last-child { border-bottom: 1px solid var(--line); }
+.map__row > h3 { margin: 0; font: 400 12px/1.3 var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.map__tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.tool { display: grid; justify-items: center; gap: 7px; width: 74px; font: 400 11px/1.25 var(--font-mono); color: var(--muted); text-align: center; transition: opacity .3s, color .3s; }
+.tool__name { min-height: 2.5em; }
+.tool__ico { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 15px; background: color-mix(in oklab, var(--ink) 6%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 16%, transparent);
+  transform-origin: 50% 100%; will-change: transform; transition: box-shadow .25s, background-color .25s; }
+.tool__ico img { width: 28px; height: 28px; object-fit: contain; }
+.tool__ico img.ic-wide { width: 38px; }
+.tool__ico img.invert { filter: invert(1); } /* para logos negros sobre fondo oscuro: class="invert" */
+.tool__mono { font: 500 11px/1 var(--font-mono); color: var(--ink); }
+.tool:hover { color: var(--ink); }
+.tool.is-on { color: var(--ink); }
+.tool.is-on .tool__ico { background: color-mix(in oklab, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 2px var(--accent), 0 0 26px -4px color-mix(in oklab, var(--accent) 55%, transparent); }
+.tool.is-dim { opacity: .2; }
+@media (max-width: 1023px) { .map { margin-top: 48px; } }
+@media (max-width: 639px) { .map__row { grid-template-columns: minmax(0, 1fr); gap: 12px; } .tool { width: 66px; }  }
+
+.stack{padding:40px 28px}@media(min-width:760px){.stack{grid-template-columns:5fr 7fr}}
+</style></head><body>
+<section class="stack" id="stack" style="background:var(--bg);color:var(--ink)">
+
+  <!-- ═══ IZQUIERDA: texto, selector de proyectos y contador ═══ -->
+  <div class="stack__left">
+    <p class="kick">02 <span>/ Stack</span></p>
+    <h2>Qué herramientas usé en cada producto</h2>
+    <p class="stack__lead">Elige un proyecto y el mapa muestra su camino, de la app a la base de datos.</p>
+
+    <!-- Selector: un botón por proyecto.
+         data-proj = clave corta (la misma que usas en data-in del mapa)
+         data-name y data-sub salen en el contador. El <i> son las iniciales. -->
+    <div class="pick" role="group" aria-label="Elige un proyecto">
+      <button class="pick__b" type="button" data-proj="a" data-name="Proyecto A" data-sub="Descripción corta de A" aria-pressed="false"><i aria-hidden="true">PA</i>Proyecto A</button>
+      <button class="pick__b" type="button" data-proj="b" data-name="Proyecto B" data-sub="Descripción corta de B" aria-pressed="false"><i aria-hidden="true">PB</i>Proyecto B</button>
+      <button class="pick__b" type="button" data-proj="c" data-name="Proyecto C" data-sub="Descripción corta de C" aria-pressed="false"><i aria-hidden="true">PC</i>Proyecto C</button>
+      <!-- …uno por proyecto -->
+    </div>
+
+    <!-- Contador: lo rellena el JS (el número cuenta hacia arriba). Pon como valor inicial el total de herramientas. -->
+    <div class="pick__out" aria-live="polite">
+      <span class="pick__n" aria-hidden="true">6</span>
+      <b class="pick__t">Todo el stack</b>
+      <p class="pick__d">6 herramientas. Elige un proyecto.</p>
+    </div>
+  </div>
+
+  <!-- ═══ DERECHA: el mapa ═══
+       Una fila (.map__row) por capa, de arriba abajo; data-row = número de fila (0, 1, 2…).
+       data-in = claves de los proyectos que usan esa herramienta, separadas por espacios.
+       Añade "noline" en data-in si no quieres que se una con líneas (ej. una herramienta transversal).
+       Cada herramienta lleva su nombre en texto: es lo que lee un lector de pantalla. -->
+  <div class="map" data-map>
+    <svg aria-hidden="true"></svg>
+
+    <div class="map__row"><h3>Frontend</h3><ul class="map__tools">
+      <li class="tool" data-row="0" data-in="a b" data-name="React"><span class="tool__ico"><span class="tool__mono">Re</span></span><span class="tool__name">React</span></li>
+    </ul></div>
+
+    <div class="map__row"><h3>Backend</h3><ul class="map__tools">
+      <li class="tool" data-row="1" data-in="a b c" data-name="Node.js"><span class="tool__ico"><span class="tool__mono">No</span></span><span class="tool__name">Node.js</span></li>
+      <li class="tool" data-row="1" data-in="c" data-name="Go"><span class="tool__ico"><span class="tool__mono">Go</span></span><span class="tool__name">Go</span></li>
+    </ul></div>
+
+    <div class="map__row"><h3>Datos</h3><ul class="map__tools">
+      <li class="tool" data-row="2" data-in="a c" data-name="PostgreSQL"><span class="tool__ico"><span class="tool__mono">Po</span></span><span class="tool__name">PostgreSQL</span></li>
+    </ul></div>
+
+    <div class="map__row"><h3>Pruebas</h3><ul class="map__tools">
+      <li class="tool" data-row="3" data-in="a b c noline" data-name="Jest"><span class="tool__ico"><span class="tool__mono">Je</span></span><span class="tool__name">Jest</span></li>
+    </ul></div>
+  </div>
+</section>
+
+
+<script>
+/* 4. Stack: el mapa de herramientas. Eliges un proyecto (con el ratón, el teclado o tocando) y se iluminan
+   las que usó, unidas por líneas de la app a la base de datos. Las fichas se agrandan como un dock al acercar el ratón.
+   Cada herramienta lleva su nombre en texto. Con movimiento reducido: sin dock y las líneas salen ya dibujadas. */
+(() => {
+  const map = document.querySelector('[data-map]');
+  if (!map) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tiles = [...map.querySelectorAll('.tool')];
+  const btns = [...document.querySelectorAll('[data-proj]')];
+  const svg = map.querySelector('svg');
+  let cur = null, pinned = null;
+
+  function lines() {
+    svg.replaceChildren();
+    if (!cur) return;
+    const rc = map.getBoundingClientRect();
+    const lit = tiles.filter((t) => t.classList.contains('is-on') && !t.dataset.in.includes('noline'));
+    const byRow = new Map();
+    lit.forEach((t) => { const r = +t.dataset.row; byRow.set(r, [...(byRow.get(r) || []), t]); });
+    const keys = [...byRow.keys()].sort((a, b) => a - b);
+    const pt = (t, top) => { const r = t.querySelector('.tool__ico').getBoundingClientRect(); return [r.left + r.width / 2 - rc.left, (top ? r.top : r.bottom) - rc.top]; };
+    for (let i = 0; i < keys.length - 1; i++) for (const a of byRow.get(keys[i])) for (const b of byRow.get(keys[i + 1])) {
+      const [ax, ay] = pt(a, false), [bx, by] = pt(b, true), m = (by - ay) / 2;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M${ax} ${ay}C${ax} ${ay + m} ${bx} ${by - m} ${bx} ${by}`);
+      svg.append(path);
+      if (!still) { const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L; requestAnimationFrame(() => requestAnimationFrame(() => { path.style.strokeDashoffset = 0; })); }
+    }
+  }
+  const outN = document.querySelector('.pick__n'), outT = document.querySelector('.pick__t'), outD = document.querySelector('.pick__d');
+  let nRaf = 0;
+  function readout(key) {
+    if (!outN) return;
+    const b = btns.find((x) => x.dataset.proj === key);
+    const to = key ? tiles.filter((t) => t.classList.contains('is-on')).length : tiles.length;
+    outT.textContent = b ? b.dataset.name : 'Todo el stack';
+    outD.textContent = b ? b.dataset.sub + ' · ' + to + ' herramientas' : tiles.length + ' herramientas. Elige un proyecto.';
+    cancelAnimationFrame(nRaf);
+    const from = +outN.textContent || 0, t0 = performance.now();
+    if (still) { outN.textContent = to; return; }
+    const tick = (now) => { const k = Math.min(1, (now - t0) / 500), e = 1 - Math.pow(1 - k, 3); outN.textContent = Math.round(from + (to - from) * e); if (k < 1) nRaf = requestAnimationFrame(tick); };
+    nRaf = requestAnimationFrame(tick);
+  }
+  function show(key) {
+    cur = key;
+    tiles.forEach((t) => { const hit = !key || t.dataset.in.split(' ').includes(key); t.classList.toggle('is-on', !!key && hit); t.classList.toggle('is-dim', !!key && !hit); });
+    btns.forEach((b) => b.classList.toggle('is-on', b.dataset.proj === key));
+    readout(key);
+    lines();
+  }
+  btns.forEach((b) => {
+    const k = b.dataset.proj;
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(k); });
+    b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') show(pinned); });
+    b.addEventListener('focus', () => show(k));
+    b.addEventListener('blur', () => show(pinned));
+    b.addEventListener('click', () => { pinned = pinned === k ? null : k; btns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.proj === pinned))); show(pinned); });
+  });
+  addEventListener('resize', lines);
+
+  // dock: las fichas crecen según lo cerca que pasa el ratón
+  if (still) return;
+  const icos = tiles.map((t) => t.querySelector('.tool__ico'));
+  let raf = 0, mx = 0, my = 0, centers = [];
+  const measure = () => { centers = icos.map((i) => { const r = i.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); };
+  const paint = () => {
+    raf = 0;
+    icos.forEach((ico, i) => {
+      const d = Math.hypot(mx - centers[i][0], my - centers[i][1]), k = Math.max(0, 1 - d / 130), e = k * k;
+      ico.style.transform = e > 0.003 ? `translateY(${(-8 * e).toFixed(1)}px) scale(${(1 + 0.42 * e).toFixed(3)})` : '';
+    });
+  };
+  map.addEventListener('pointerenter', measure);
+  map.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(paint); });
+  map.addEventListener('pointerleave', () => { mx = my = -9999; if (!raf) raf = requestAnimationFrame(paint); });
+  addEventListener('scroll', () => { if (matchMedia('(hover:hover)').matches) measure(); }, { passive: true });
+})();
+
+</script>
+<script>(function(){var max=0;function send(){var h=Math.ceil(document.body.getBoundingClientRect().height);if(h>max){max=h;parent.postMessage({demoH:h},'*');}}
+if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();})();</script>
+</body></html>

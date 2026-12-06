@@ -1,0 +1,23 @@
+Añade a mi web una tarjeta de identificación colgante con cuerda física (la típica credencial de lanyard). HTML, CSS y JavaScript puros, sin librerías.
+
+Idea: de un riel pegado al borde de arriba de una zona (por ejemplo la columna derecha de mi cabecera) cuelga una cinta y, al final, una tarjeta con mi foto, mi nombre y mi cargo. La tarjeta tiene dos caras: delante mis datos y detrás un código de barras, un QR y mi firma.
+
+Estructura:
+- Un contenedor [data-lanyard] (posición relative, con altura propia) que contiene: un <canvas> para la cuerda (aria-hidden), un div para el riel y la tarjeta (role="button", tabindex="0", aria-pressed, aria-label) con un "flipper" 3D y dos caras (delantera y trasera). El JS recorre todos los [data-lanyard] de la página.
+- El código de barras y el QR de la cara trasera son decorativos y los genera el JS (aria-hidden).
+
+Comportamiento:
+1. Cuerda: una cadena de 13 puntos con integración de Verlet (gravedad, rozamiento, 6 iteraciones de restricción de distancia). Se dibuja en el canvas como una cinta con sombra, brillo y una pinza metálica en el riel. La tarjeta se coloca y se rota según el último tramo de la cuerda.
+2. Entrada: la tarjeta cae recta desde arriba, la cuerda se tensa de golpe y rebota tres veces (cada bote la gira hacia un lado, cada vez menos); después la física la mece hasta quedarse quieta. Al quedarse quieta se endereza del todo y la animación se detiene.
+3. Arrastre: se agarra por donde se toca (Pointer Events con setPointerCapture) y se lanza al soltar con la velocidad del gesto, con un máximo para que no salga del marco. La tarjeta no sale del marco por los lados ni por abajo.
+4. Giro: un toque sin arrastrar (menos de 6 px), o Intro / Espacio con el foco, le da la vuelta con rotateY suavizado. Solo la cara visible está disponible para el teclado y el lector de pantalla (la otra lleva hidden).
+5. Inclinación 3D: con el ratón encima, la tarjeta se inclina hasta 9° hacia el puntero y un brillo (radial-gradient con mix-blend-mode overlay) sigue al ratón.
+6. Un aviso pequeño («Arrástrala o púlsala») desaparece en la primera interacción.
+7. prefers-reduced-motion: sin caída ni inclinación; la tarjeta aparece quieta y el giro es instantáneo.
+8. La animación solo corre mientras el marco está en pantalla (se comprueba su posición con getBoundingClientRect, no con IntersectionObserver) y la cuerda se recalcula con ResizeObserver; la tarjeta se escala para caber en marcos pequeños.
+
+Calidad:
+- Colores y tipografía mediante variables CSS (--idcl-accent, --idcl-card, --idcl-card-ink, --idcl-card-soft, --idcl-card-line…); no pongas colores fijos nuevos en el JS salvo los de la cinta.
+- Los textos de la tarjeta son texto real.
+
+La foto, el nombre, el cargo, los datos, la marca y los colores salen de mi web real: no inventes nada. Abajo tienes el HTML, el CSS y el JS de una versión que ya funciona, con datos de ejemplo, para que la adaptes en vez de empezar de cero.

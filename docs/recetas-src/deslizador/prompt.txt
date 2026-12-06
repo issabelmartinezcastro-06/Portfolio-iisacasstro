@@ -1,0 +1,18 @@
+Añade a mi sección de contacto un deslizador tipo «desliza para desbloquear» que abre mi correo. HTML, CSS y JavaScript puros, sin librerías.
+
+Aspecto:
+- Una pista en forma de píldora (80 px de alto, 640 px de ancho máximo, 68 px en móvil) con un borde fino del color de acento y fondo muy tenue.
+- Dentro, un texto centrado «Desliza para escribirme» con un brillo que lo recorre en bucle (gradiente animado recortado al texto).
+- Un botón circular a la izquierda con una flecha. Cada pocos segundos hace un pequeño gesto hacia la derecha para invitar a arrastrarlo.
+- Al arrastrar, detrás del botón crece un relleno del color de acento. El texto debe leerse en ambos lados: claro sobre la pista y oscuro dentro del relleno (se consigue duplicando la etiqueta dentro del relleno, con el mismo ancho que la pista).
+
+Comportamiento:
+1. Se arrastra con ratón, dedo o lápiz (Pointer Events con setPointerCapture). Mientras se arrastra no hay transiciones.
+2. Si se suelta antes del 88 % del recorrido, vuelve al inicio con una curva elástica suave.
+3. Si se suelta pasado el 88 %, salta al final, la flecha se cambia por un ✓, el texto pasa a «Abriendo tu correo…» y a los 0,5 s se abre el enlace de data-href. A los 3,5 s se reinicia.
+4. Accesible: el botón es un <button> real con aria-label; Intro, Espacio o la flecha derecha lo completan sin arrastrar. Con prefers-reduced-motion se quitan el brillo y el gesto automático.
+5. Justo debajo, siempre visible, el enlace directo al correo, para quien no pueda o no quiera arrastrar.
+
+Usa los colores y la tipografía de mi web mediante variables CSS (--accent, --accent-ink, --ink, --bg, --font-display); no pongas colores fijos. Recalcula el recorrido al cambiar el tamaño de la ventana.
+
+El destino (correo, asunto, textos) sale de mis datos reales: no inventes direcciones. Abajo tienes el HTML, el CSS y el JS de una versión que ya funciona, con datos de ejemplo, para que la adaptes en vez de empezar de cero.

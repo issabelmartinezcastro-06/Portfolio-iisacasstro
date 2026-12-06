@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ejemplo: Deslizador para escribirme</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{display:flow-root;background:var(--bg,#fff);color:var(--ink,#111);font-family:system-ui,sans-serif}
+/* ── Variables: cámbialas por las de tu web ── */
+:root {
+  --bg: #0f1f10;          /* fondo de la página */
+  --ink: #ffffff;         /* texto */
+  --accent: #c6f19d;      /* color de acento (el relleno del deslizador) */
+  --accent-ink: #0f1f10;  /* texto sobre el acento */
+  --font-display: system-ui, sans-serif;
+}
+
+.slide { --k: 64px; --x: 0px; position: relative; width: min(100%, 640px); height: 80px; margin-block: 32px 24px; border-radius: 999px; overflow: hidden; user-select: none; -webkit-user-select: none;
+  background: color-mix(in oklab, var(--ink) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent); }
+.slide__fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--x) + var(--k) + 16px); overflow: hidden; border-radius: 999px; background: var(--accent); }
+.slide__fill span, .slide__label { position: absolute; top: 0; bottom: 0; left: 0; width: var(--tw, 640px); display: grid; place-items: center; padding-left: calc(var(--k) + 16px); font: 400 22px/1 var(--font-display); letter-spacing: -0.01em; white-space: nowrap; }
+.slide__fill span { color: var(--accent-ink); }
+.slide__label { background: linear-gradient(100deg, var(--ink) 35%, color-mix(in oklab, var(--accent) 80%, var(--ink)) 50%, var(--ink) 65%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: slide-shimmer 3.2s linear infinite; }
+@keyframes slide-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.slide__knob { position: absolute; left: 8px; top: 8px; width: var(--k); height: var(--k); border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg); cursor: grab; touch-action: none;
+  transform: translateX(var(--x)); transition: transform .45s cubic-bezier(.2,.8,.2,1), background-color .2s, color .2s; box-shadow: 0 6px 18px -6px rgba(0,0,0,.6); animation: slide-nudge 4s ease-in-out 1.5s infinite; }
+.slide__knob svg { grid-area: 1 / 1; width: 26px; height: 26px; transition: opacity .2s, transform .3s; }
+.slide__ok { opacity: 0; transform: scale(.4); }
+@keyframes slide-nudge { 0%, 78%, 100% { translate: 0; } 86% { translate: 16px; } 93% { translate: 0; } }
+.slide.is-drag .slide__knob, .slide.is-drag .slide__fill { transition: none; animation: none; cursor: grabbing; }
+.slide.is-drag .slide__knob { animation: none; }
+.slide__knob:hover { background: var(--accent-ink); color: var(--accent); }
+.slide__knob:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.slide__fill { transition: width .45s cubic-bezier(.2,.8,.2,1); }
+.slide.is-done .slide__knob { background: var(--accent-ink); color: var(--accent); animation: none; }
+.slide.is-done .slide__arrow { opacity: 0; transform: scale(.4); } .slide.is-done .slide__ok { opacity: 1; transform: none; }
+.slide.is-done .slide__label { animation: none; }
+@media (prefers-reduced-motion: reduce) { .slide__label, .slide__knob { animation: none; } }
+@media (max-width: 639px) { .slide { height: 68px; --k: 52px; } .slide__fill span, .slide__label { font-size: 17px; } .slide__knob { left: 8px; top: 8px; } }
+
+body{padding:24px 28px}.slide{margin-inline:0}
+</style></head><body>
+<!-- Pon esto donde quieras el deslizador (por ejemplo en tu sección de contacto).
+     data-href = lo que se abre al llegar al final: mailto:, un enlace de WhatsApp, un calendario… -->
+<div class="slide" data-slide data-href="#demo">
+  <!-- Etiqueta clara (se ve sobre el fondo) y la misma en oscuro dentro del relleno de acento:
+       así el texto se lee bien a ambos lados del botón. El orden importa: primero la etiqueta, luego el relleno. -->
+  <span class="slide__label" aria-hidden="true">Desliza para escribirme</span>
+  <div class="slide__fill" aria-hidden="true"><span>Desliza para escribirme</span></div>
+
+  <!-- El botón es un <button> real: se enfoca con el teclado y se activa con Intro, Espacio o la flecha derecha -->
+  <button class="slide__knob" type="button" aria-label="Escribirme: abre tu programa de correo">
+    <svg class="slide__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <svg class="slide__ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+  </button>
+</div>
+
+<!-- Alternativa visible para quien no arrastra: el enlace directo -->
+<p>¿Prefieres otra vía? <a href="mailto:tu@correo.com">tu@correo.com</a></p>
+
+
+<script>
+/* Deslizador para escribirme. Arrastra el botón hasta el final y se abre el correo (Intro o Espacio también lo abren). */
+(() => {
+  const el = document.querySelector('[data-slide]');
+  if (!el) return;
+  const knob = el.querySelector('.slide__knob'), labels = el.querySelectorAll('.slide__label, .slide__fill span');
+  let max = 0, drag = null, done = false;
+  const set = (x) => el.style.setProperty('--x', x + 'px');
+  const measure = () => { const w = el.clientWidth; max = w - knob.offsetWidth - 16; el.style.setProperty('--tw', w + 'px'); };
+  const finish = () => {
+    if (done) return; done = true; measure(); set(max); el.classList.add('is-done');
+    labels.forEach((l) => { l.textContent = 'Abriendo tu correo…'; });
+    setTimeout(() => { location.href = el.dataset.href; }, 500);
+    setTimeout(() => { done = false; el.classList.remove('is-done'); set(0); labels.forEach((l) => { l.textContent = 'Desliza para escribirme'; }); }, 3500);
+  };
+  knob.addEventListener('pointerdown', (e) => {
+    if (done) return; measure(); drag = e.clientX - (parseFloat(el.style.getPropertyValue('--x')) || 0);
+    el.classList.add('is-drag'); knob.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  knob.addEventListener('pointermove', (e) => { if (drag === null) return; set(Math.max(0, Math.min(max, e.clientX - drag))); });
+  const end = () => {
+    if (drag === null) return; drag = null; el.classList.remove('is-drag');
+    const x = parseFloat(el.style.getPropertyValue('--x')) || 0;
+    if (x / max > 0.88) finish(); else set(0);
+  };
+  knob.addEventListener('pointerup', end); knob.addEventListener('pointercancel', end);
+  knob.addEventListener('keydown', (e) => { if (['Enter', ' ', 'ArrowRight'].includes(e.key)) { e.preventDefault(); finish(); } });
+  knob.addEventListener('click', (e) => { if (e.detail === 0) return; });
+  addEventListener('resize', () => { measure(); if (!done) set(0); });
+  measure();
+})();
+
+</script>
+<script>(function(){var max=0;function send(){var h=Math.ceil(document.body.getBoundingClientRect().height);if(h>max){max=h;parent.postMessage({demoH:h},'*');}}
+if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();})();</script>
+</body></html>

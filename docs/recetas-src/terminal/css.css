@@ -1,0 +1,61 @@
+/* ── Variables: cámbialas por las de tu web ── */
+:root {
+  --t-bg: #0f1a12;        /* fondo de la ventana */
+  --t-ink: #f2f6ef;       /* texto fuerte (comando, estado) */
+  --t-muted: #8a9a8a;     /* texto apagado (prompt, rutas) */
+  --t-line: rgba(255,255,255,.1);  /* línea bajo la cabecera */
+  --t-accent: #c6f19d;    /* barra de progreso */
+  --t-ok: #3fb97a;        /* círculo del check */
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.term { width: 440px; max-width: 100%; overflow: hidden; border-radius: 14px; background: var(--t-bg); color: color-mix(in oklab, var(--t-ink) 80%, var(--t-bg));
+  box-shadow: 0 0 0 1px var(--t-line), 0 30px 60px -30px rgba(0,0,0,.7); container: term / inline-size; }
+.term__head { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px 0 14px; border-bottom: 1px solid var(--t-line); background: color-mix(in oklab, var(--t-ink) 4%, var(--t-bg)); min-width: 0; font: 500 13px/16px system-ui, sans-serif; }
+.term__dots { display: flex; gap: 6px; } .term__dots i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in oklab, var(--t-ink) 22%, transparent); }
+.term__title { min-width: 0; margin-left: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--t-ink); }
+.term__meta { font-weight: 400; color: var(--t-muted); } .term__spacer { flex: 1; }
+.term__branch { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--t-line); font: 400 12px/1 var(--font-mono); color: var(--t-muted); }
+.term__branch svg { width: 13px; height: 13px; }
+
+/* La pantalla: su altura es la de la imagen final; en la animación se fija y las líneas suben por debajo, de fila en fila */
+.term__screen { position: relative; overflow: hidden; -webkit-mask: linear-gradient(to bottom, transparent, #000 12px); mask: linear-gradient(to bottom, transparent, #000 12px); }
+.term__track { position: relative; padding: 12px 0; font: 13px/20px var(--font-mono); transition: transform 120ms cubic-bezier(.2,.8,.2,1); }
+.term__ln { display: flex; align-items: center; gap: 10px; height: 20px; padding: 0 16px; min-width: 0; white-space: pre; transition: opacity 120ms cubic-bezier(.2,.8,.2,1); }
+.term__ln > * { flex: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.term__ln.is-gone { opacity: 0; }
+
+/* Prompt y comando */
+.term__cmd { gap: 0; }
+.term__cwd, .term__sig { margin-right: 8px; color: var(--t-muted); }
+.term__typed { flex: 0 1 auto; color: var(--t-ink); font-weight: 500; }
+.term__caret { display: block; width: 7px; height: 15px; margin-left: 1px; border-radius: 1px; background: var(--t-ink); animation: term-caret 1s steps(1) infinite; }
+.term.is-typing .term__caret { animation: none; }       /* mientras teclea, cursor fijo */
+.term__cmd.is-ran .term__caret { display: none; }
+@keyframes term-caret { 50% { opacity: 0; } }
+
+/* Medidor, tareas, resumen y estado */
+.term__bar { display: block; width: 96px; height: 3px; border-radius: 2px; background: color-mix(in oklab, var(--t-ink) 12%, var(--t-bg)); overflow: hidden; }
+.term__bar i { display: block; height: 100%; background: var(--t-accent); transform-origin: left center; transform: scaleX(var(--p, 1)); transition: transform 180ms cubic-bezier(.2,.8,.2,1); }
+.term__tick { width: 14px; height: 14px; fill: none; stroke: var(--t-muted); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.term__wait { display: grid; place-items: center; width: 14px; height: 14px; }
+.term__spin { width: 12px; height: 12px; border: 1.75px solid color-mix(in oklab, var(--t-ink) 25%, transparent); border-top-color: var(--t-ink); border-radius: 50%; animation: term-spin 1s linear infinite; }
+@keyframes term-spin { to { transform: rotate(360deg); } }
+.term__path { flex: 0 1 28ch; }
+.term__key { width: 88px; color: var(--t-muted); } .term__val { color: var(--t-ink); }
+.term__done { gap: 8px; } .term__done b { font-weight: 500; color: var(--t-ink); }
+.term__ok { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; overflow: visible;
+  background: color-mix(in oklab, var(--t-ok) 84%, var(--t-ink)); color: var(--t-bg); }
+.term__ok svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Una línea que llega en la animación: subida corta; tick y check entran con un «pop» */
+.term__ln.is-new { animation: term-in 140ms cubic-bezier(.2,.8,.2,1) 110ms backwards; }
+.term__ln.is-new .term__ok { animation: term-pop 240ms cubic-bezier(.2,.8,.2,1) 110ms both; }
+.term__tick.is-new { animation: term-pop 200ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes term-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes term-pop { from { opacity: 0; transform: scale(.6); } }
+
+/* Poco ancho (decide el ancho de la propia ventana): primero los números, luego la rama y la carpeta padre */
+@container term (max-width: 379px) { .term__bar { width: 80px; } }
+@container term (max-width: 299px) { .term__branch, .term__up { display: none; } .term__path { flex: 1 1 0; } .term__ln { padding: 0 12px; } .term__key { width: 80px; } }
+@media (prefers-reduced-motion: reduce) { .term__caret, .term__spin { animation: none; } }

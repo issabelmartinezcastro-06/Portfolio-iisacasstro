@@ -1,0 +1,43 @@
+<!-- Todo lo de dentro de .pendulo__base es TU cabecera: kicker, título, texto, enlaces…
+     El JS hace una copia en negativo y la coloca encima, recortada por el cordón. -->
+<header class="pendulo" data-pendulo>
+
+  <div class="pendulo__base">
+    <p class="pendulo__kick">Estudio de diseño</p>
+    <!-- data-pendulo-titulo: el balanceo automático barre esta caja entera -->
+    <h1 data-pendulo-titulo>Diseñamos marcas con carácter</h1>
+    <p class="pendulo__lead">Identidad, web y papelería para negocios que quieren que se les reconozca.</p>
+    <a class="pendulo__link" href="#contacto">Hablemos</a>
+  </div>
+
+  <!-- Sombra junto al corte, cordón y objeto colgante: los coloca el JS -->
+  <div class="pendulo__sombra" aria-hidden="true"></div>
+  <svg class="pendulo__cordon" aria-hidden="true">
+    <line class="cordon-sombra"/><line class="cordon-linea"/><line class="cordon-brillo"/>
+  </svg>
+
+  <!-- El objeto colgante: un botón con un SVG. Aquí, una carta de colores en abanico (5 tiras).
+       Cámbialo por tu logo, un llavero, una bombilla… El SVG cuelga de su punto (0,0). -->
+  <div class="pendulo__carta">
+    <button type="button" class="pendulo__obj" aria-label="Balancea la carta de colores para ver la cabecera en negativo">
+      <svg viewBox="-128 -34 256 194" aria-hidden="true">
+        <g transform="rotate(135) translate(-42 -158)">
+          <rect class="tira t1" x="19" y="6" width="46" height="175" rx="9" transform="rotate(0 42 158)"/>
+          <rect class="tira t2" x="19" y="6" width="46" height="175" rx="9" transform="rotate(22.5 42 158)"/>
+          <rect class="tira t3" x="19" y="6" width="46" height="175" rx="9" transform="rotate(45 42 158)"/>
+          <rect class="tira t4" x="19" y="6" width="46" height="175" rx="9" transform="rotate(67.5 42 158)"/>
+          <rect class="tira t5" x="19" y="6" width="46" height="175" rx="9" transform="rotate(90 42 158)"/>
+          <circle class="remache" cx="42" cy="158" r="9"/><circle class="remache-centro" cx="42" cy="158" r="3.5"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Pausa del balanceo automático (WCAG: un movimiento largo debe poder pararse) -->
+  <button type="button" class="pendulo__pausa" aria-pressed="false" aria-label="Pausar el balanceo de la carta">
+    <svg class="i-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+</header>
+
+<script src="pendulo.js" defer></script> <!-- el JS de abajo, guardado en pendulo.js -->

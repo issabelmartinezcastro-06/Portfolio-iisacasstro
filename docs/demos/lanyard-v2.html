@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ejemplo: Tarjeta de identificación colgante</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{display:flow-root;background:var(--bg,#fff);color:var(--ink,#111);font-family:system-ui,sans-serif}
+/* Tarjeta de identificación colgante. Cambia los colores con las variables --idcl-*. */
+.idcl {
+  --idcl-accent: #1f7a3e;
+  --idcl-accent-dim: #14532a;
+  --idcl-card: #faf9f5;
+  --idcl-card-2: #eeede6;
+  --idcl-card-ink: #16181d;
+  --idcl-card-soft: #50555f;
+  --idcl-card-line: #dedcd2;
+  --idcl-font: system-ui, sans-serif;
+  position: relative; height: 600px; max-width: 520px; margin: 0 auto;   /* el marco: alto fijo; la cuerda y la tarjeta se ajustan */
+  background: transparent;
+  font-family: var(--idcl-font);
+  pointer-events: none;
+}
+.idcl *, .idcl *::before, .idcl *::after { box-sizing: border-box; }
+.idcl__rope { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.idcl__rail {
+  position: absolute; top: 0; width: 64px; height: 6px; transform: translateX(-50%);
+  background: linear-gradient(180deg, #3a4150, #21252f); border-radius: 0 0 4px 4px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.5); pointer-events: none;
+}
+.idcl__card {
+  position: absolute; left: 0; top: 0; width: 236px; height: 460px;
+  perspective: 1400px; cursor: grab; touch-action: none; user-select: none; pointer-events: auto;
+  transform-origin: top center;
+}
+.idcl__card:active { cursor: grabbing; }
+.idcl__card:focus-visible { outline: 2px solid #5be38c; outline-offset: 4px; border-radius: 18px; }
+.idcl__flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.idcl__face[hidden] { display: flex; visibility: hidden; }
+.idcl__face {
+  position: absolute; inset: 0; border-radius: 18px; padding: 16px 16px 14px;
+  display: flex; flex-direction: column; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  color: var(--idcl-card-ink);
+  box-shadow: 0 32px 60px -16px rgba(0,0,0,.6), 0 10px 20px -8px rgba(0,0,0,.4),
+              inset 0 1px 0 rgba(255,255,255,.65), inset 0 0 0 1px rgba(0,0,0,.05);
+}
+.idcl__face::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.55) 0%, transparent 24%),
+              radial-gradient(rgba(0,0,0,.07) 1px, transparent 1.3px) 0 0/3px 3px;
+  mix-blend-mode: multiply; opacity: .6;
+}
+.idcl__face::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.6), transparent 40%);
+  mix-blend-mode: overlay; opacity: 0; transition: opacity .3s ease;
+}
+.idcl__card.is-hover .idcl__face::after { opacity: 1; }
+.idcl__front { background: linear-gradient(165deg, var(--idcl-card), var(--idcl-card-2)); }
+.idcl__back { background: linear-gradient(165deg, var(--idcl-card-2), var(--idcl-card)); transform: rotateY(180deg); }
+.idcl__holo {
+  position: absolute; top: 14px; bottom: 14px; right: 5px; width: 6px; border-radius: 5px;
+  background: repeating-linear-gradient(125deg, #eef1f7 0%, #cfd6e4 10%, #b9c2d6 20%, #e7ebf3 30%, #eef1f7 40%);
+  background-size: 220% 220%; animation: idcl-foil 7s linear infinite;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.1), 0 0 6px rgba(255,255,255,.3);
+}
+@keyframes idcl-foil { to { background-position: 220% 0%; } }
+.idcl__hole { width: 32px; height: 9px; background: var(--idcl-card-ink); border-radius: 5px; margin: 0 auto 10px; flex-shrink: 0; opacity: .85; }
+.idcl__header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.idcl__brand { display: flex; flex-direction: column; }
+.idcl__brand b { font-weight: 600; font-size: 13px; line-height: 1.2; }
+.idcl__brand b i { font-style: normal; color: var(--idcl-accent); }
+.idcl__brand small { font-size: 7px; letter-spacing: .08em; color: var(--idcl-card-soft); }
+.idcl__pillars { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.idcl__pillars span { font-size: 7.5px; letter-spacing: .06em; color: var(--idcl-card-soft); }
+.idcl__pillars i { width: 16px; height: 2px; background: var(--idcl-card-ink); margin-top: 3px; }
+.idcl__photo {
+  position: relative; width: 100%; height: 112px; border-radius: 10px; background: #12151c;
+  overflow: hidden; margin-bottom: 12px; flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), inset 0 2px 6px rgba(0,0,0,.12);
+}
+.idcl__photo svg, .idcl__photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.idcl__verified {
+  position: absolute; right: 6px; bottom: 6px; width: 22px; height: 22px; border-radius: 50%;
+  background: linear-gradient(160deg, var(--idcl-accent), var(--idcl-accent-dim));
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.4);
+}
+.idcl__verified svg { width: 11px; height: 11px; }
+.idcl__name { margin: 0 0 2px; font-weight: 600; font-size: 19px; letter-spacing: -.01em; line-height: 1.2; }
+.idcl__role { margin: 0 0 10px; font-size: 10px; color: var(--idcl-card-soft); font-weight: 500; letter-spacing: .04em; }
+.idcl__divider { width: 100%; height: 1px; background: var(--idcl-card-line); margin-bottom: 10px; }
+.idcl__idrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.idcl__labels { display: flex; flex-direction: column; gap: 5px; margin: 0; }
+.idcl__labels div { display: flex; gap: 8px; align-items: baseline; }
+.idcl__labels dt { width: 52px; flex-shrink: 0; font-size: 7.6px; letter-spacing: .04em; color: var(--idcl-card-soft); }
+.idcl__labels dd { margin: 0; font-size: 9.5px; font-weight: 500; }
+.idcl__footer {
+  margin-top: auto; padding-top: 10px; border-top: 1px solid var(--idcl-card-line);
+  text-align: center; font-size: 8.5px; letter-spacing: .08em; color: var(--idcl-card-soft);
+}
+.idcl__footer i { color: var(--idcl-card-line); font-style: normal; margin: 0 5px; }
+.idcl__stripe { width: 100%; height: 30px; background: repeating-linear-gradient(45deg, #1b1d24, #1b1d24 6px, #26282f 6px, #26282f 12px); border-radius: 3px; margin-bottom: 12px; }
+.idcl__barcode { display: flex; align-items: flex-end; gap: 2px; height: 32px; width: 100%; background: #fff; border-radius: 3px; padding: 0 4px; margin-bottom: 8px; overflow: hidden; }
+.idcl__barcode span { width: 2px; background: #1a1c22; }
+.idcl__idnum { margin: 0 0 8px; font-size: 10px; font-weight: 600; display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.idcl__idnum em { font-style: normal; color: var(--idcl-card-soft); font-weight: 500; }
+.idcl__backrow { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+.idcl__qr { display: grid; grid-template-columns: repeat(9, 1fr); gap: 1px; width: 58px; height: 58px; background: #fff; padding: 4px; border-radius: 4px; flex-shrink: 0; box-shadow: 0 0 0 1px var(--idcl-card-line); }
+.idcl__qr i.on { background: #181a20; }
+.idcl__qr--small { width: 46px; height: 46px; padding: 3px; }
+.idcl__scan { font-size: 8.4px; color: var(--idcl-card-soft); line-height: 1.5; padding-top: 2px; }
+.idcl__scan b { color: var(--idcl-card-ink); display: block; font-size: 9px; margin-bottom: 2px; }
+.idcl__connect { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+.idcl__connect span { font-size: 8px; letter-spacing: .06em; color: var(--idcl-card-soft); }
+.idcl__connect a {
+  width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--idcl-card-line); color: var(--idcl-card-soft);
+}
+.idcl__connect a:hover { border-color: var(--idcl-accent); color: var(--idcl-accent); }
+.idcl__connect svg { width: 12px; height: 12px; }
+.idcl__sig { margin-top: auto; }
+.idcl__sig p { margin: 0; font-style: italic; font-size: 22px; line-height: 1; letter-spacing: -.02em; }
+.idcl__sig small { display: block; font-size: 8px; letter-spacing: .06em; color: var(--idcl-card-soft); border-top: 1px solid var(--idcl-card-line); margin-top: 6px; padding-top: 4px; }
+.idcl__hint {
+  position: absolute; left: 0; bottom: 16px;
+  display: flex; align-items: center; gap: 6px; background: #fff; color: #50555f;
+  border: 1px solid #e2e2dc;
+  padding: 6px 12px; border-radius: 999px; font-size: 13px; pointer-events: none; white-space: nowrap;
+  transition: opacity .4s ease;
+}
+.idcl__hint.is-hidden { opacity: 0; }
+.idcl__hint svg { width: 13px; height: 13px; opacity: .75; flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .idcl__holo { animation: none; }
+  .idcl__face::after, .idcl__hint { transition: none; }
+}
+/* en el móvil la tarjeta ocupa casi todo el marco: sin el aviso encima */
+@media (max-width: 639px) { .idcl__hint { display: none; } }
+
+body{background:#0f1f10;padding:0}
+</style></head><body>
+<!-- El marco: la cuerda cuelga del riel de arriba. Todo lo de dentro es de ejemplo: cambia textos, foto y colores. -->
+<div class="idcl" data-lanyard>
+  <canvas class="idcl__rope" aria-hidden="true"></canvas>
+  <div class="idcl__rail" aria-hidden="true"></div>
+  <div class="idcl__card" role="button" tabindex="0" aria-pressed="false" aria-label="Tarjeta de Ana Ejemplo. Púlsala para darle la vuelta">
+    <div class="idcl__flipper">
+      <!-- Cara delantera -->
+      <div class="idcl__face idcl__front">
+        <div class="idcl__hole"></div>
+        <div class="idcl__holo"></div>
+        <div class="idcl__header">
+          <div class="idcl__brand"><b>mi<i>_</i>marca</b><small>ESTUDIO</small></div>
+          <div class="idcl__pillars"><span>Diseño</span><span>Web</span><span>Marca</span><i></i></div>
+        </div>
+        <div class="idcl__photo">
+          <!-- Pon aquí tu foto: <img src="foto.jpg" alt=""> -->
+          <svg viewBox="0 0 200 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fc45a"/><stop offset="1" stop-color="#1f7a3e"/></linearGradient></defs><rect width="200" height="112" fill="url(#lg)"/><circle cx="100" cy="46" r="20" fill="#fff" opacity=".8"/><path d="M52 112c4-28 24-38 48-38s44 10 48 38z" fill="#fff" opacity=".8"/></svg>
+          <span class="idcl__verified"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span>
+        </div>
+        <p class="idcl__name">Ana Ejemplo</p>
+        <p class="idcl__role">Diseñadora y desarrolladora</p>
+        <div class="idcl__divider"></div>
+        <div class="idcl__idrow">
+          <dl class="idcl__labels">
+            <div><dt>ID</dt><dd>0042</dd></div>
+            <div><dt>BASE</dt><dd>Madrid</dd></div>
+            <div><dt>DESDE</dt><dd>2026</dd></div>
+          </dl>
+          <div class="idcl__qr idcl__qr--small" data-qr="574123" aria-hidden="true"></div>
+        </div>
+        <p class="idcl__footer">Diseño<i>·</i>Código<i>·</i>Pruebas</p>
+      </div>
+      <!-- Cara de atrás -->
+      <div class="idcl__face idcl__back">
+        <div class="idcl__hole"></div>
+        <div class="idcl__holo"></div>
+        <div class="idcl__stripe"></div>
+        <p class="idcl__idnum"><span>tuweb.com</span><em>2026</em></p>
+        <div class="idcl__barcode" data-barcode aria-hidden="true"></div>
+        <div class="idcl__backrow">
+          <div class="idcl__qr" data-qr="928371" aria-hidden="true"></div>
+          <p class="idcl__scan"><b>Mis proyectos</b>con sus capturas y su stack.</p>
+        </div>
+        <div class="idcl__sig"><p>Ana Ejemplo</p><small>Firma</small></div>
+      </div>
+    </div>
+  </div>
+  <p class="idcl__hint">Arrástrala o púlsala</p>
+</div>
+
+<script>
+// Tarjeta de identificación colgante con cuerda física. Busca cada [data-lanyard]: dentro van el canvas de la cuerda, el riel y la tarjeta.
+// Al entrar cae desde arriba, rebota en la cuerda y se queda quieta. Se arrastra y se lanza; un toque (o Intro / Espacio) le da la vuelta.
+(() => {
+  const NUM_POINTS = 13;
+  const GRAVITY = 0.55;
+  const FRICTION = 0.98;   // balanceo libre: justo tras la caída o tras soltarla
+  const CALM = 0.94;       // después frena hasta quedarse quieta
+  const FREE_MS = 1600;    // cuánto dura el balanceo libre
+  const REST = 0.006;      // por debajo de este movimiento (px por fotograma) se considera parada
+  const ITERATIONS = 6;
+  const TAP = 6;
+  const MAX_TILT = 9;
+  const CARD_W = 236;
+  const CARD_H = 460;
+
+  function buildBarcode(el) {
+    el.textContent = "";
+    for (let i = 0; i < 30; i++) {
+      const bar = document.createElement("span");
+      bar.style.height = ((i * 37) % 100 > 40 ? 100 : 55) + "%";
+      el.appendChild(bar);
+    }
+  }
+
+  function buildQR(el, seed) {
+    el.textContent = "";
+    const on = new Set([0, 1, 2, 9, 10, 11, 18, 19, 20, 6, 7, 8, 15, 16, 17, 24, 25, 26, 54, 55, 56, 63, 64, 65, 72, 73, 74]);
+    for (let i = 0; i < 81; i++) {
+      const cell = document.createElement("i");
+      if (on.has(i) || (i * seed) % 97 < 46) cell.className = "on";
+      el.appendChild(cell);
+    }
+  }
+
+  function mount(scene) {
+    const canvas = scene.querySelector(".idcl__rope");
+    const rail = scene.querySelector(".idcl__rail");
+    const card = scene.querySelector(".idcl__card");
+    const flipper = scene.querySelector(".idcl__flipper");
+    const hint = scene.querySelector(".idcl__hint");
+    const front = scene.querySelector(".idcl__front");
+    const back = scene.querySelector(".idcl__back");
+    let showingBack = false;
+    back.hidden = true;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    scene.querySelectorAll("[data-barcode]").forEach(buildBarcode);
+    scene.querySelectorAll("[data-qr]").forEach((el) => buildQR(el, Number(el.dataset.qr) || 928371));
+
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const anchorY = 6;
+    let W = 0, H = 0, scale = 1, rest = 140, seg = rest / (NUM_POINTS - 1);
+    const anchor = { x: 0, y: anchorY };
+    const points = [];
+
+    function layout(first) {
+      const rect = scene.getBoundingClientRect();
+      W = rect.width; H = rect.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // la tarjeta y la cuerda caben en el marco a cualquier ancho
+      const avail = H - anchorY - 24;
+      scale = Math.max(0.45, Math.min(1, (avail * 0.8) / CARD_H, (W - 48) / CARD_W));
+      rest = Math.max(36, Math.min(140, avail - CARD_H * scale));
+      seg = rest / (NUM_POINTS - 1);
+      anchor.x = W / 2;
+      rail.style.left = anchor.x + "px";
+      rail.style.top = anchor.y - 3 + "px";
+      if (first || !points.length) {
+        points.length = 0;
+        for (let i = 0; i < NUM_POINTS; i++) {
+          const x = anchor.x;
+          const y = anchor.y + i * seg;
+          points.push({ x, y, oldx: x, oldy: y });
+        }
+      }
+    }
+    layout(true);
+
+    let dragging = false, flipped = false;
+    // la entrada: la tarjeta cae recta (en el ordenador, desde fuera de la pantalla por detrás de la barra),
+    // la cuerda se tensa de golpe y rebota fuerte; cada bote la tira hacia un lado, y luego la física
+    // la mece hasta que se queda quieta
+    // [altura del bote en px, duración en ms, giro a un lado en grados (el signo es el lado)]
+    const DROP_MS = 620, BOUNCES = [[96, 420, 24], [36, 300, -15], [12, 200, 7]];
+    let entering = false, freeUntil = 0, enterStart = 0, dropFrom = 0;
+    const enterMs = DROP_MS + BOUNCES.reduce((a, b) => a + b[1], 0);
+    const room = () => Math.max(0, Math.min(1, (W - CARD_W * scale) / 360));
+    function lift(t) {   // a los t ms: cuánto está por encima de su sitio (px) y cuánto gira a un lado (rad)
+      if (t < DROP_MS) { const k = t / DROP_MS; return { d: dropFrom * (1 - k * k), a: 0 }; }   // cae acelerando
+      t -= DROP_MS;
+      for (const [h, d, deg] of BOUNCES) {
+        if (t < d) { const k = Math.sin(Math.PI * t / d); return { d: h * k, a: (deg * Math.PI / 180) * k * room() }; }
+        t -= d;
+      }
+      return { d: 0, a: 0 };
+    }
+    let endX = 0, endY = 0;
+    function hang(d, a = 0) {   // la cuerda recta del riel a la tarjeta, d px más corta y girada a rad (sin velocidad)
+      const last = points.length - 1, L = rest - d;
+      endX = anchor.x + Math.sin(a) * L; endY = anchor.y + Math.cos(a) * L;
+      points.forEach((p, i) => {
+        const k = L > 0 ? i / last : 0;
+        p.x = p.oldx = anchor.x + (endX - anchor.x) * k;
+        p.y = p.oldy = anchor.y + (endY - anchor.y) * k;
+      });
+      if (L <= 0) { endX = anchor.x; endY = anchor.y + L; }
+    }
+    function drop() {
+      if (reduce) return;
+      const fromTop = scene.getBoundingClientRect().top < 140;
+      dropFrom = fromTop ? rest + CARD_H * scale + anchor.y + 120 : rest;
+      entering = true; enterStart = 0;   // el reloj empieza en el primer fotograma visible
+    }
+    function endEntrance() {
+      entering = false;
+      hang(0);
+      // el último bote la deja yendo hacia el otro lado: sigue meciéndose con esa inercia
+      points.forEach((p, i) => { p.oldx = p.x + (5 * room() * i) / (points.length - 1); });
+      freeUntil = performance.now() + FREE_MS;
+    }
+    drop();
+    let downPos = { x: 0, y: 0 }, pointer = { x: 0, y: 0 }, lastPointer = { x: 0, y: 0 };
+    const velocity = { x: 0, y: 0 }, grab = { x: 0, y: 0 };
+    let flipTarget = 0, flipCurrent = 0;
+    const tilt = { x: 0, y: 0 }, tiltTarget = { x: 0, y: 0 };
+    let mouse = null;
+
+    const scenePos = (e) => { const r = scene.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    // solo el extremo de la cuerda (donde cuelga la tarjeta) tiene suelo y techo; el resto solo paredes
+    function clamp(p, end = true) {
+      const m = (CARD_W * scale) / 2 + 4;
+      p.x = Math.max(m, Math.min(W - m, p.x));
+      p.y = Math.min(H - CARD_H * scale - 8, p.y);
+      if (end && !entering) p.y = Math.max(anchor.y + 20, p.y);
+      return p;
+    }
+
+    function step() {
+      const last = points.length - 1;
+      const f = dragging || performance.now() < freeUntil ? FRICTION : CALM;
+      for (let i = 1; i <= last; i++) {
+        if (dragging && i === last) continue;
+        const p = points[i];
+        const vx = (p.x - p.oldx) * f, vy = (p.y - p.oldy) * f;
+        p.oldx = p.x; p.oldy = p.y;
+        p.x += vx; p.y += vy + GRAVITY;
+      }
+      points[0].x = anchor.x; points[0].y = anchor.y;
+      if (dragging) { points[last].x = pointer.x; points[last].y = pointer.y; }
+      for (let k = 0; k < ITERATIONS; k++) {
+        for (let i = 0; i < last; i++) {
+          const a = points[i], b = points[i + 1];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy) || 0.0001;
+          const diff = (seg - dist) / dist;
+          const ox = dx * diff * 0.5, oy = dy * diff * 0.5;
+          if (i !== 0) { a.x -= ox; a.y -= oy; }
+          if (!(dragging && i + 1 === last)) { b.x += ox; b.y += oy; }
+        }
+      }
+      for (let i = 1; i <= last; i++) clamp(points[i], i === last);
+    }
+
+    function ribbon(path, style, width) {
+      ctx.beginPath();
+      ctx.moveTo(path[0].x, path[0].y);
+      for (let i = 1; i < path.length; i++) {
+        const p = path[i];
+        if (p.cx !== undefined) ctx.quadraticCurveTo(p.x, p.y, p.cx, p.cy); else ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = style; ctx.lineWidth = width; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.stroke();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      const path = [{ x: points[0].x, y: points[0].y }];
+      for (let i = 1; i < points.length - 1; i++) {
+        path.push({ x: points[i].x, y: points[i].y, cx: (points[i].x + points[i + 1].x) / 2, cy: (points[i].y + points[i + 1].y) / 2 });
+      }
+      path.push({ x: points[points.length - 1].x, y: points[points.length - 1].y });
+      const w = 16 * Math.max(0.7, scale);
+      ctx.save(); ctx.translate(2, 4); ctx.globalAlpha = 0.3; ribbon(path, "#000", w); ctx.restore();
+      ribbon(path, "#8fc45a", w);
+      ribbon(path, "rgba(0,0,0,.25)", w + 0.5);
+      ribbon(path, "#8fc45a", w - 2.5);
+      ribbon(path, "rgba(255,255,255,.12)", 3);
+      // la marca en la cinta (una «v» pequeña; cámbiala por tu símbolo)
+      const mi = Math.floor(points.length * 0.3), m = points[mi], a = points[mi - 1], b = points[mi + 1];
+      ctx.save();
+      ctx.translate(m.x, m.y);
+      ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2);
+      ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.lineWidth = 1.3; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath(); ctx.moveTo(-4, 3.5); ctx.lineTo(0, -3.5); ctx.lineTo(4, 3.5); ctx.stroke();
+      ctx.restore();
+      // la pinza metálica
+      ctx.save();
+      ctx.translate(anchor.x, anchor.y - 2);
+      const g = ctx.createLinearGradient(-11, -9, 11, 9);
+      g.addColorStop(0, "#e7e9ec"); g.addColorStop(0.35, "#aeb2b8"); g.addColorStop(0.65, "#7c8087"); g.addColorStop(1, "#4d5157");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(-11, -9, 22, 16, 4); else ctx.rect(-11, -9, 22, 16);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(0,0,0,.25)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = "#3a3d42"; ctx.beginPath(); ctx.arc(0, 0, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function placeEntering(a) {
+      card.style.left = endX - CARD_W / 2 + "px";
+      card.style.top = endY + "px";
+      card.style.transform = `rotate(${-a}rad) scale(${scale})`;
+    }
+    function place() {
+      const last = points[points.length - 1], prev = points[points.length - 2];
+      const angle = Math.atan2(last.y - prev.y, last.x - prev.x) - Math.PI / 2;
+      card.style.left = last.x - CARD_W / 2 + "px";
+      card.style.top = last.y + "px";
+      card.style.transform = `rotate(${angle}rad) scale(${scale})`;
+    }
+
+    function tiltAndSheen() {
+      flipCurrent += (flipTarget - flipCurrent) * (reduce ? 1 : 0.16);
+      if (!dragging && mouse && !reduce) {
+        const r = card.getBoundingClientRect(), s = scene.getBoundingClientRect();
+        const cx = r.left - s.left + r.width / 2, cy = r.top - s.top + r.height / 2;
+        tiltTarget.y = Math.max(-1, Math.min(1, (mouse.x - cx) / (r.width / 2))) * MAX_TILT;
+        tiltTarget.x = -Math.max(-1, Math.min(1, (mouse.y - cy) / (r.height / 2))) * MAX_TILT;
+        card.style.setProperty("--mx", Math.max(0, Math.min(100, ((mouse.x - (r.left - s.left)) / r.width) * 100)) + "%");
+        card.style.setProperty("--my", Math.max(0, Math.min(100, ((mouse.y - (r.top - s.top)) / r.height) * 100)) + "%");
+        card.classList.add("is-hover");
+      } else {
+        tiltTarget.x = 0; tiltTarget.y = 0;
+        card.classList.remove("is-hover");
+      }
+      tilt.x += (tiltTarget.x - tilt.x) * 0.12;
+      tilt.y += (tiltTarget.y - tilt.y) * 0.12;
+      flipper.style.transform = `rotateY(${flipCurrent + tilt.y}deg) rotateX(${tilt.x}deg)`;
+      // solo la cara que mira al frente existe para el teclado, el lector de pantalla y los clics
+      const backOn = flipCurrent > 90;
+      if (backOn !== showingBack) {
+        showingBack = backOn;
+        front.hidden = backOn; back.hidden = !backOn;
+      }
+    }
+
+    let raf = 0, visible = true;
+    // quieta: sin arrastre, sin balanceo, sin giro a medias y sin el ratón encima -> deja de animar
+    function still() {
+      if (dragging || entering || mouse || performance.now() < freeUntil) return false;
+      if (Math.abs(flipTarget - flipCurrent) > 0.1 || Math.abs(tilt.x) + Math.abs(tilt.y) > 0.05) return false;
+      return points.every((p) => Math.abs(p.x - p.oldx) + Math.abs(p.y - p.oldy) < REST);
+    }
+    // al pararse queda recta del todo (los últimos grados de balanceo no se ven, pero torcida sí)
+    function straighten() {
+      points.forEach((p, i) => { p.x = p.oldx = anchor.x; p.y = p.oldy = anchor.y + i * seg; });
+      draw(); place();
+    }
+    function frame() {
+      if (entering) {
+        if (!enterStart) enterStart = performance.now();
+        const t = performance.now() - enterStart;
+        if (t >= enterMs) endEntrance(); else { const l = lift(t); hang(l.d, l.a); draw(); placeEntering(l.a); tiltAndSheen(); raf = requestAnimationFrame(frame); return; }
+      }
+      step(); draw(); place(); tiltAndSheen();
+      if (still()) { straighten(); raf = 0; return; }
+      raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+    }
+    const wake = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); };
+
+    function flip() {
+      flipped = !flipped;
+      flipTarget = flipped ? 180 : 0;
+      card.setAttribute("aria-pressed", String(flipped));
+      const last = points[points.length - 1];
+      last.oldx = last.x; last.oldy = last.y;
+      wake();
+    }
+    const done = () => hint && hint.classList.add("is-hidden");
+
+    card.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("a")) return;
+      e.preventDefault();
+      if (entering) endEntrance();
+      dragging = true; done();
+      try { card.setPointerCapture(e.pointerId); } catch { /* un puntero que ya no existe */ }
+      // la tarjeta se coge por donde se toca: se guarda la distancia al extremo de la cuerda
+      const pos = scenePos(e), end = points[points.length - 1];
+      grab.x = pos.x - end.x; grab.y = pos.y - end.y;
+      downPos = { ...pos };
+      pointer = clamp({ x: end.x, y: end.y }); lastPointer = { ...pointer };
+      velocity.x = 0; velocity.y = 0;
+      wake();
+    });
+    window.addEventListener("pointermove", (e) => {
+      const pos = scenePos(e);
+      mouse = pos.x >= 0 && pos.y >= 0 && pos.x <= W && pos.y <= H ? pos : null;
+      if (mouse) wake();
+      if (!dragging) return;
+      const c = clamp({ x: pos.x - grab.x, y: pos.y - grab.y });
+      velocity.x = c.x - lastPointer.x; velocity.y = c.y - lastPointer.y;
+      lastPointer = c; pointer = c;
+    });
+    const up = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      const pos = scenePos(e);
+      const last = points[points.length - 1];
+      if (Math.hypot(pos.x - downPos.x, pos.y - downPos.y) < TAP) { flip(); return; }
+      // un tirón muy brusco no la lanza fuera del marco
+      freeUntil = performance.now() + FREE_MS;
+      const v = Math.hypot(velocity.x, velocity.y), k = v > 28 ? 28 / v : 1;
+      last.oldx = last.x - velocity.x * k; last.oldy = last.y - velocity.y * k;
+    };
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); done(); flip(); }
+    });
+    // el marco cambia de alto con la carga de fuentes y al girar el móvil: recoloca la cuerda
+    if ("ResizeObserver" in window) {
+      let lastW = W, lastH = H;   // el primer aviso del observador no deshace la caída
+      new ResizeObserver(() => {
+        const r = scene.getBoundingClientRect();
+        if (Math.abs(r.width - lastW) < 1 && Math.abs(r.height - lastH) < 1) return;
+        lastW = r.width; lastH = r.height;
+        layout(true); wake();
+      }).observe(scene);
+    } else {
+      window.addEventListener("resize", () => { layout(true); wake(); });
+    }
+    document.addEventListener("visibilitychange", wake);
+    // solo anima mientras el marco está en pantalla (se comprueba la posición, no un observador)
+    const onScreen = () => { const r = scene.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+    const watch = () => { const v = onScreen(); if (v !== visible) { visible = v; wake(); } };
+    window.addEventListener("scroll", watch, { passive: true }); setInterval(watch, 400);
+
+    // primer fotograma: en su sitio, o fuera de la vista si va a caer
+    if (entering) { hang(dropFrom); draw(); placeEntering(0); } else { step(); draw(); place(); }
+    tiltAndSheen();
+    wake();
+  }
+
+  const start = () => document.querySelectorAll("[data-lanyard]").forEach(mount);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+</script>
+<script>(function(){var max=0;function send(){var h=Math.ceil(document.body.getBoundingClientRect().height);if(h>max){max=h;parent.postMessage({demoH:h},'*');}}
+if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();})();</script>
+</body></html>
