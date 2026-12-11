@@ -14,6 +14,7 @@ export default function PageHero({
   star = "var(--color-pink)",
   sparkle = "var(--color-yellow)",
   sticker,
+  as = "h1",
   children,
 }) {
   const root = useRef(null);
@@ -51,12 +52,13 @@ export default function PageHero({
           name={sticker}
           bob={false}
           delay={0.5}
-          className="absolute -bottom-1 right-[4%] z-10 w-24 sm:w-32 lg:right-[9%] lg:w-44"
+          className="absolute bottom-0 right-[4%] z-10 w-[5.5rem] sm:w-[6.25rem] lg:right-[9%]"
         />
       )}
       <div className="relative mx-auto max-w-6xl">
         <DisplayTitle
           text={title}
+          as={as}
           className="text-sticker font-display text-[2.9rem] leading-[0.98] text-white min-[400px]:text-6xl sm:text-7xl md:text-[8rem]"
         />
         {children}

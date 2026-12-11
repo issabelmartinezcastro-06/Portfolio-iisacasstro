@@ -82,7 +82,7 @@ Everything here is specific to one portfolio. Keep this file current: when the s
 
 - Client work under NDA: none
 - Projects that hold other people's data: none so far; if one appears, use fictional data and ask
-- Public contact (owner decision, 2026-11-21): the contact page shows `isabelmartinezcastro06@gmail.com` and her LinkedIn, kept in `lib/site.js`. Still never use that email for commits (they use the GitHub noreply address) and never publish the retired account name
+- Public contact (owner decision, 2026-11-21): the contact page shows `isabelmartinezcastro06@gmail.com` and her LinkedIn, kept in `lib/site.js`. Still never use that email for commits (they use `issabelmartinezcastro@gmail.com`) and never publish the retired account name
 - Never say who a piece of work was done for (no client names or identifying details); describe only methods and tools. STL is the one named exception. Do not list invoices, delivery notes, suppliers or stock as services, and do not mention family
 - Only public information goes on pages; `.env*` and `.vercel/` are git-ignored and must not be read or shown
 
@@ -96,7 +96,7 @@ Everything here is specific to one portfolio. Keep this file current: when the s
 ## Environment quirks
 
 - Windows 11, PowerShell. Script execution is disabled, so `npx`, `npm` and `.ps1` shims fail in PowerShell: use `npx.cmd` / `npm.cmd`. Do not change the execution policy. In PowerShell `vercel` is not on PATH; use `npx.cmd vercel ...`
-- Git identity is set in this repo and globally to `issabelmartinezcastro-06` with `359284531+issabelmartinezcastro-06@users.noreply.github.com`. Never use `isabelmartinezcastro06@gmail.com` for commits: GitHub ties it to the retired account. Check `git log --format='%an <%ae>'` before pushing
+- Git identity is set in this repo and globally to `issabelmartinezcastro-06` with `issabelmartinezcastro@gmail.com`, the GitHub account's email (owner rule, 2026-11-23; earlier commits used the GitHub noreply address). Never use `isabelmartinezcastro06@gmail.com` for commits here: it belongs to the `iisacasstro` identity, used only for STL. Check `git log --format='%an <%ae>'` before pushing
 - `gh` is logged in as `issabelmartinezcastro-06`. Vercel CLI is logged in as `issabelmartinezcastro-06` (team `issabelmartinezcastro`). `.vercel/` links the folder to `portfolioiisacasstro`
 - Pushing to `main` deploys to production. Do not push without being asked
 - i18n differs from `references/i18n.md`: the default language has a **prefix** (`/es`), there is no middleware, `/` and `/modulos/:slug` are redirected to `/es` from `next.config.mjs`, and dictionaries are plain JS objects in `lib/i18n.js`

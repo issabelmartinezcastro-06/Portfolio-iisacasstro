@@ -1,103 +1,107 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
 import { getDictionary, isLocale } from "@/lib/i18n";
+import { getProject } from "@/lib/projects";
 import Hero from "@/components/hero";
-import {
-  FadeUp,
-  Heart,
-  Marquee,
-  Polaroid,
-  SectionTitle,
-  Sparkle,
-  Star,
-  Sticker,
-} from "@/components/scrapbook";
+import Album from "@/components/album";
+import Toolbox from "@/components/toolbox";
+import { Words } from "@/components/text-motion";
+import Roles from "@/components/roles";
+import Method from "@/components/method";
+import StudioMix from "@/components/studio-mix";
+import ContactSection from "@/components/contact-section";
+import { Sticker } from "@/components/scrapbook";
 
-const STL = "/proyectos/stl";
-const shots = {
-  browser: { src: `${STL}/screen-hero.webp`, width: 1440, height: 640, alt: "" },
-  phone: { src: `${STL}/screen-mobile-home.webp`, width: 560, height: 1212, alt: "" },
-  small: { src: `${STL}/screen-countdown.webp`, width: 1440, height: 640, alt: "" },
-};
-const teaser = {
-  modules: { src: `${STL}/screen-modules.webp`, width: 1440, height: 640, alt: "" },
-  reviews: { src: `${STL}/screen-reviews.webp`, width: 1440, height: 640, alt: "" },
-};
+const section = "scroll-mt-24 px-6 py-16 md:scroll-mt-16";
+const title = "font-display text-5xl leading-none text-royal md:text-6xl";
 
 export default async function HomePage({ params }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
+  const stl = getProject("stl");
+
+  // STL toma su miniatura y sus enlaces de los datos del caso de estudio.
+  const work = t.work.items.map((item) =>
+    item.slug === "stl"
+      ? {
+          ...item,
+          thumbnail: stl.thumbnail,
+          links: [
+            { label: t.work.view, href: `/${lang}/modulos/${stl.slug}` },
+            { label: stl.links[0].label[lang], href: stl.links[0].href, external: true },
+          ],
+        }
+      : item,
+  );
+  const tools = t.about.tech.map((group) => ({ label: group.label, items: group.items }));
+  const names = Object.fromEntries(work.map((p) => [p.slug, p.title]));
 
   return (
     <>
-      <Hero {...t.hero} shots={shots} />
+      <Hero {...t.hero} />
 
-      <Marquee
-        items={t.home.marquee}
-        className="-rotate-1 bg-pink/45 py-5 font-display text-3xl text-royal md:text-5xl"
+      <Album
+        lang={lang}
+        items={work}
+        title={t.work.title}
+        hint={t.work.hint}
+        photoHint={t.work.photoHint}
+        also={t.work.also}
       />
 
-      <section className="relative overflow-hidden bg-sky/30">
-        <div className="relative mx-auto max-w-6xl px-6 pb-56 pt-28 sm:pb-60 md:pb-28">
-          <Star className="absolute right-6 top-10 size-16 md:right-16 md:size-24" color="var(--color-pink)" />
-          <Heart className="absolute bottom-12 right-1/3 hidden size-10 md:block" color="#ffffff" />
-          <Sparkle className="absolute bottom-10 left-6 size-10" color="#ffffff" />
-          <Sticker
-            name="laptop"
-            rotate={-2}
-            className="absolute bottom-6 right-4 w-36 sm:w-44 md:bottom-10 md:right-10 md:w-64"
-          />
-          {t.home.roles.map((role, i) => (
-            <FadeUp key={role} delay={i * 0.12}>
-              <p
-                className={`font-display text-4xl leading-tight md:text-7xl ${
-                  i % 2 === 0 ? "text-royal" : "text-[#e8508a] md:ml-24"
-                }`}
-              >
-                {role}
-              </p>
-            </FadeUp>
-          ))}
+      <section id="sobre-mi" className={`${section} bg-sky/30`}>
+        <div className="mx-auto max-w-6xl">
+          <div className="flex items-end justify-between gap-6">
+            <Words as="h2" bounce text={t.about.title} className={title} />
+            <Sticker name="laptop" rotate={-2} className="w-28 shrink-0 md:w-32" />
+          </div>
+          <div className="mb-14 mt-6 grid gap-4 text-lg font-medium leading-relaxed text-ink md:grid-cols-2 md:gap-10">
+            {t.about.bio.map((paragraph) => (
+              <Words key={paragraph} text={paragraph} />
+            ))}
+          </div>
+
+          <Words as="h3" bounce text={t.about.rolesTitle} className="mb-5 font-display text-3xl text-royal md:text-4xl" />
+          <Roles roles={t.about.roles} proofLabel={t.about.proof} names={names} />
+
+          <div className="mt-16">
+            <Method title={t.about.methodTitle} hint={t.about.methodHint} steps={t.about.method} sign={t.hero.shop.sign} />
+          </div>
+
+          <div className="mt-16">
+            <Toolbox groups={tools} title={<Words as="h3" bounce text={t.about.techTitle} className="font-display text-3xl text-royal md:text-4xl" />} />
+          </div>
         </div>
       </section>
 
-      <div className="bg-pink/25">
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-28 md:grid-cols-2">
-        <div>
-          <SectionTitle>{t.home.workTitle}</SectionTitle>
-          <FadeUp delay={0.1}>
-            <Link
-              href={`/${lang}/trabajo`}
-              className="group mt-10 inline-flex items-center gap-2 text-xl font-extrabold text-royal"
+      <section id="estudio" className={`${section} bg-mint/30`}>
+        <div className="mx-auto max-w-6xl">
+          <StudioMix team={t.studio.team} you={t.studio.you} hint={t.studio.hint}>
+            <Words as="h2" bounce text={t.studio.name} className={title} />
+            <Words text={t.studio.statement} delay={0.2} className="mt-4 text-xl font-bold leading-snug text-ink" />
+          </StudioMix>
+          <dl className="mt-10 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+            {t.studio.services.map((service) => (
+              <div key={service.title} className="border-t-2 border-dashed border-ink/30 pt-3">
+                <dt className="font-display text-2xl text-ink">{service.title}</dt>
+                <dd className="mt-1 leading-snug text-ink/85">{service.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-8">
+            <a
+              href="https://tentwright.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block py-1 text-lg font-extrabold text-royal underline decoration-pink decoration-4 underline-offset-8"
             >
-              <span className="underline decoration-pink decoration-4 underline-offset-8">
-                {t.home.workLink}
-              </span>
-              <ArrowUpRight
-                className="size-6 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </Link>
-          </FadeUp>
-        </div>
-        <div className="relative mx-auto h-[22rem] w-full max-w-md md:h-[26rem]">
-          <div className="absolute left-0 top-0 w-[82%]">
-            <Polaroid {...teaser.modules} rotate={-4} caption="STL" className="w-full" />
-          </div>
-          <div className="absolute bottom-0 right-0 w-[78%]">
-            <Polaroid
-              {...teaser.reviews}
-              rotate={5}
-              delay={0.2}
-              tape="var(--color-yellow)"
-              className="w-full"
-            />
-          </div>
+              {t.studio.link} ↗
+            </a>
+          </p>
         </div>
       </section>
-      </div>
+
+      <ContactSection c={t.contact} />
     </>
   );
 }

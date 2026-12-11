@@ -158,6 +158,65 @@
   animation: marquee 28s linear infinite;
 }
 
+/* Rodillo: solo sobre el local de la portada y con ratón. */
+@media (pointer: fine) {
+  .paint-area { cursor: var(--cursor-roller, crosshair); }
+}
+button:not(:disabled) { cursor: pointer; }
+
+/* Extremos rasgados de una tira de cinta. */
+.tape {
+  clip-path: polygon(0 8%, 6% 0, 100% 4%, 95% 28%, 100% 52%, 96% 76%, 100% 100%, 4% 94%, 0 72%, 5% 50%, 0 30%);
+}
+
+/* Pasada de rodillo sobre una parte del local. */
+.roll {
+  transform: scaleX(0);
+  transform-box: fill-box;
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.roll[data-on] { transform: scaleX(1); }
+
+/* Botón que se hunde, como en IisaRAW. */
+.pot {
+  box-shadow: 3px 3px 0 rgb(23 19 31 / 0.25);
+  transition: translate 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.2s;
+}
+.pot:hover { translate: -1px -1px; box-shadow: 4px 4px 0 rgb(23 19 31 / 0.25); }
+.pot:active { translate: 3px 3px; box-shadow: 0 0 0 rgb(23 19 31 / 0.25); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Tirador amarillo, como en IisaRAW: el punto se arrastra y la pintura lo sigue. */
+.slider { appearance: none; background: transparent; height: 2.75rem; touch-action: none; }
+.slider::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ff8fb4 var(--fill), rgb(23 19 31 / 0.18) var(--fill));
+}
+.slider::-moz-range-track { height: 12px; border-radius: 99px; background: rgb(23 19 31 / 0.18); }
+.slider::-moz-range-progress { height: 12px; border-radius: 99px; background: #ff8fb4; }
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  margin-top: -14px;
+  border-radius: 50%;
+  border: 2px solid #17131f;
+  background: #ffd93b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%2317131f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 13l-7 7 7 7M25 13l7 7-7 7'/%3E%3C/svg%3E") center / 36px no-repeat;
+  box-shadow: 3px 3px 0 rgb(23 19 31 / 0.25);
+}
+.slider::-moz-range-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #17131f;
+  background: #ffd93b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%2317131f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 13l-7 7 7 7M25 13l7 7-7 7'/%3E%3C/svg%3E") center / 34px no-repeat;
+}
+
 .text-sticker {
   -webkit-text-stroke: 3px var(--color-royal);
   paint-order: stroke fill;

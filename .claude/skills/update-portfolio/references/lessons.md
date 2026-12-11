@@ -51,3 +51,4 @@ Distilled from a real portfolio's history. Each one cost a correction. Add yours
 - Full-page captures cropped to one ratio (1440x640) make a clean carousel; check each crop for half-cut people or text before converting.
 - Bilingual diagrams need one render per language; keep a file name pattern (`diagram-<name>-es.png`, `-en.png`).
 - Python heredocs through the shell break on Windows paths and on long text with quotes; write the file with the Write tool instead.
+- Before linking a "redesign", screenshot the live URL: it may still show the old design.

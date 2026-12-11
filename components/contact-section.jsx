@@ -1,16 +1,7 @@
-import { notFound } from "next/navigation";
-import { getDictionary, isLocale, pageMetadata } from "@/lib/i18n";
 import { contact } from "@/lib/site";
 import { Arrow, FadeUp, Marquee, Star } from "@/components/scrapbook";
 import ContactForm from "@/components/contact-form";
 import PageHero from "@/components/page-hero";
-
-export async function generateMetadata({ params }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-  const t = getDictionary(lang);
-  return pageMetadata(lang, "/contacto", t.nav.contact, t.contact.description);
-}
 
 // Línea de contacto: etiqueta, dato en letra gorda y una flecha dibujada que se mueve al pasar el ratón.
 // Colores de cada línea: barrido al pasar el ratón y flecha dibujada.
@@ -66,15 +57,12 @@ function ContactLine({ label, value, href, external = false, index = 0 }) {
   );
 }
 
-export default async function ContactPage({ params }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
-  const c = getDictionary(lang).contact;
+export default function ContactSection({ c }) {
   const words = [...c.marquee, ...c.marquee];
 
   return (
-    <>
-      <PageHero title={c.heading} bg="bg-sky/65" star="var(--color-pink)" sparkle="#ffffff" sticker="saludar">
+    <div id="contacto" className="scroll-mt-24 md:scroll-mt-16">
+      <PageHero title={c.heading} as="h2" bg="bg-sky/65" star="var(--color-pink)" sparkle="#ffffff" sticker="saludar">
         <FadeUp delay={0.6}>
           <p className="mt-8 max-w-xl text-xl font-medium text-ink/85">{c.intro}</p>
         </FadeUp>
@@ -82,7 +70,7 @@ export default async function ContactPage({ params }) {
 
       <section className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-16 px-6 py-24 md:grid-cols-[1fr_1.15fr] md:gap-20">
         <Star
-          className="absolute -top-6 right-6 size-12 md:right-1/2 md:size-16"
+          className="absolute -top-6 left-6 size-12 md:left-auto md:right-1/2 md:size-16"
           color="var(--color-yellow)"
         />
         <div>
@@ -100,7 +88,7 @@ export default async function ContactPage({ params }) {
         </div>
 
         <FadeUp delay={0.15}>
-          <h2 className="font-display text-4xl leading-none text-royal md:text-5xl">{c.form.title}</h2>
+          <h3 className="font-display text-4xl leading-none text-royal md:text-5xl">{c.form.title}</h3>
           <div className="mt-10">
             <ContactForm email={contact.email} text={c.form} />
           </div>
@@ -111,7 +99,6 @@ export default async function ContactPage({ params }) {
         items={words}
         className="-rotate-1 bg-pink/45 py-5 font-display text-3xl text-royal md:text-5xl"
       />
-      <div className="h-16" />
-    </>
+    </div>
   );
 }

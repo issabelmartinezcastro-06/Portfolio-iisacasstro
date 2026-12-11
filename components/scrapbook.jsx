@@ -76,7 +76,7 @@ export function Heart({ className = "", color = "var(--color-pink)" }) {
 export function Arrow({ className = "", color = "var(--color-royal)" }) {
   const reduce = useReducedMotion();
   const draw = {
-    initial: reduce ? false : { pathLength: 0 },
+    initial: { pathLength: 0 },
     whileInView: { pathLength: 1 },
     viewport: { once: true, margin: "-40px" },
   };
@@ -88,7 +88,7 @@ export function Arrow({ className = "", color = "var(--color-royal)" }) {
         strokeWidth="5"
         strokeLinecap="round"
         {...draw}
-        transition={{ duration: 0.9, ease: "easeOut" }}
+        transition={reduce ? { duration: 0 } : { duration: 0.9, ease: "easeOut" }}
       />
       <motion.path
         d="M89 40 L106 34 L101 51"
@@ -97,7 +97,7 @@ export function Arrow({ className = "", color = "var(--color-royal)" }) {
         strokeLinecap="round"
         strokeLinejoin="round"
         {...draw}
-        transition={{ duration: 0.4, delay: 0.8 }}
+        transition={reduce ? { duration: 0 } : { duration: 0.4, delay: 0.8 }}
       />
     </svg>
   );
@@ -120,10 +120,10 @@ export function Polaroid({
   const reduce = useReducedMotion();
   return (
     <motion.figure
-      initial={reduce ? false : { opacity: 0, y: -80, rotate: rotate + 12 }}
+      initial={{ opacity: 0, y: -80, rotate: rotate + 12 }}
       whileInView={{ opacity: 1, y: 0, rotate }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ type: "spring", stiffness: 90, damping: 13, delay }}
+      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 90, damping: 13, delay }}
       whileHover={reduce ? undefined : { y: -10, rotate: rotate * 0.3, scale: 1.03 }}
       className={`relative bg-white p-2.5 pb-9 shadow-xl shadow-ink/25 sm:p-3 sm:pb-11 ${className}`}
     >
@@ -155,10 +155,10 @@ export function Phone({ src, width, height, alt = "", rotate = 0, delay = 0, cla
   const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 70, rotate: rotate - 8 }}
+      initial={{ opacity: 0, y: 70, rotate: rotate - 8 }}
       whileInView={{ opacity: 1, y: 0, rotate }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ type: "spring", stiffness: 80, damping: 14, delay }}
+      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 80, damping: 14, delay }}
       whileHover={reduce ? undefined : { y: -10, scale: 1.04 }}
       className={`overflow-hidden rounded-[2rem] border-[7px] border-ink bg-white shadow-xl shadow-ink/30 ${className}`}
     >
@@ -321,10 +321,10 @@ export function Squiggle({ className = "", color = "var(--color-pink)" }) {
         stroke={color}
         strokeWidth="5"
         strokeLinecap="round"
-        initial={reduce ? false : { pathLength: 0 }}
+        initial={{ pathLength: 0 }}
         whileInView={{ pathLength: 1 }}
         viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
+        transition={reduce ? { duration: 0 } : { duration: 1, delay: 0.3, ease: "easeOut" }}
       />
     </svg>
   );
@@ -421,10 +421,10 @@ export function Sticker({ name, className = "", rotate = 0, delay = 0, bob = tru
     <motion.div
       aria-hidden="true"
       className={className}
-      initial={reduce ? false : { opacity: 0, scale: 0.4, rotate: rotate - 12, y: 30 }}
+      initial={{ opacity: 0, scale: 0.4, rotate: rotate - 12, y: 30 }}
       whileInView={{ opacity: 1, scale: 1, rotate, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ type: "spring", stiffness: 140, damping: 12, delay }}
+      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 140, damping: 12, delay }}
       whileHover={
         reduce
           ? undefined
@@ -442,7 +442,6 @@ export function Sticker({ name, className = "", rotate = 0, delay = 0, bob = tru
           alt=""
           unoptimized
           draggable={false}
-          style={{ imageRendering: "pixelated" }}
           className="h-auto w-full"
         />
       </motion.div>

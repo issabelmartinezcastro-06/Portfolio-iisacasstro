@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import Header from "@/components/header";
+import Footer from "@/components/footer";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -46,11 +47,13 @@ export default async function LangLayout({ children, params }) {
   return (
     <html
       lang={lang}
+      data-scroll-behavior="smooth"
       className={`${bricolage.variable} ${bagel.variable} ${geistMono.variable} antialiased`}
     >
       <body className="min-h-dvh flex flex-col">
         <Header lang={lang} nav={t.nav} />
         <main className="flex-1 overflow-x-clip">{children}</main>
+        <Footer lang={lang} nav={t.nav} />
       </body>
     </html>
   );

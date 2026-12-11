@@ -111,7 +111,7 @@ export default function ContactForm({ email, text }) {
       onSubmit={onSubmit}
       className="relative space-y-8"
       variants={container}
-      initial={reduce ? "show" : "hidden"}
+      initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
     >
@@ -131,7 +131,7 @@ export default function ContactForm({ email, text }) {
           type="submit"
           disabled={status === "sending"}
           whileHover={reduce ? undefined : { y: -4, rotate: -1.5 }}
-          whileTap={reduce ? undefined : { scale: 0.93, rotate: 2 }}
+          whileTap={reduce ? {} : { scale: 0.93, rotate: 2 }}
           className="group inline-flex items-center gap-3 rounded-full bg-royal px-8 py-4 text-xl font-extrabold text-white shadow-lg shadow-royal/30 disabled:opacity-60"
         >
           {text.send}

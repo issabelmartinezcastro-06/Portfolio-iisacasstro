@@ -28,6 +28,8 @@ const nextConfig = {
     return [
       { source: "/", destination: "/es", permanent: false },
       { source: "/modulos/:slug", destination: "/es/modulos/:slug", permanent: false },
+      // La web es una sola página: las direcciones antiguas llevan a su sección.
+      { source: "/:lang(es|en)/:section(trabajo|sobre-mi|estudio|contacto)", destination: "/:lang#:section", permanent: true },
     ];
   },
   async headers() {

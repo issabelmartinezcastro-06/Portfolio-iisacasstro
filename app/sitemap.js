@@ -6,10 +6,6 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export default function sitemap() {
   const pages = [
     "",
-    "/trabajo",
-    "/sobre-mi",
-    "/estudio",
-    "/contacto",
     ...projects.map((p) => `/modulos/${p.slug}`),
   ];
   return locales.flatMap((lang) =>
