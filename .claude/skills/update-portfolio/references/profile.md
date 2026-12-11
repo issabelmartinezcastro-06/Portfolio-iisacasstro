@@ -6,7 +6,7 @@ Everything here is specific to one portfolio. Keep this file current: when the s
 
 - Owner name (as shown on pages and in metadata): Isabel Martínez Castro
 - GitHub account: `issabelmartinezcastro-06` (the only one to use; the old account `iisacasstro` is retired and must never appear in commits, remotes or Vercel)
-- Live URL: https://portfolioiisacasstro.vercel.app (Vercel project `portfolioiisacasstro`, team `issabelmartinezcastro`; every push to `main` deploys by itself)
+- Live URL: https://isabelmartinezcastro.com (Vercel project `portfolioiisacasstro`, team `issabelmartinezcastro`; every push to `main` deploys by itself)
 - Repository: https://github.com/issabelmartinezcastro-06/Portfolio-iisacasstro (branch `main`)
 - Languages and which content is translated: Spanish (`/es`) and English (`/en`), **everything** is bilingual, including every project. `/` redirects to `/es`. See `references/i18n.md`, but note the differences under "Environment quirks"
 - Themes: light only (warm cream background, colourful accents). shadcn's `.dark` variables exist in `app/globals.css` but nothing switches them on
