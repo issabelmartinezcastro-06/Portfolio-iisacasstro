@@ -33,9 +33,6 @@ export async function generateMetadata({ params }) {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://isabelmartinezcastro.com"),
     title: t.meta.title,
     description: t.meta.description,
-    alternates: {
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
-    },
   };
 }
 

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { getProject } from "@/lib/projects";
 import Hero from "@/components/hero";
 import Album from "@/components/album";
@@ -13,6 +13,17 @@ import { Sticker } from "@/components/scrapbook";
 
 const section = "scroll-mt-24 px-6 py-16 md:scroll-mt-16";
 const title = "font-display text-5xl leading-none text-royal md:text-6xl";
+
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  return {
+    alternates: {
+      canonical: `/${lang}`,
+      languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
+    },
+  };
+}
 
 export default async function HomePage({ params }) {
   const { lang } = await params;

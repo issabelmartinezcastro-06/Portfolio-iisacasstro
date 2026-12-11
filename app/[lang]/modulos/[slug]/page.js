@@ -18,6 +18,10 @@ export async function generateMetadata({ params }) {
   return {
     title: `${project[lang].title} | Isabel Martínez Castro`,
     description: project[lang].summary,
+    alternates: {
+      canonical: `/${lang}/modulos/${slug}`,
+      languages: Object.fromEntries(locales.map((l) => [l, `/${l}/modulos/${slug}`])),
+    },
   };
 }
 
